@@ -31,6 +31,7 @@ def main():
     rk, rko, ek, eko, pj, kk = (load(n) for n in ['rev_kan', 'rev_kou', 'exp_kan', 'exp_kou', 'projects', 'rev_kikin'])
     cmp_ = load('compare')
     card = json.loads((ROOT / 'tools' / 'ref' / 'kessan_card_komoro.json').read_text(encoding='utf-8'))
+    josho = json.loads((ROOT / 'tools' / 'ref' / 'josho_tsumitate_komoro.json').read_text(encoding='utf-8'))
     checks = []
 
     def add(group, label, ok, n, detail=''):
@@ -88,12 +89,27 @@ def main():
     add(g, '小諸市の値が、別の資料（総務省「市町村決算カード」）の値と一致', ok == n, n,
         f'{ok}/{n}（{len(pairs)}項目×{len(cmp_["years"])}年度）' + ('。不一致：' + '、'.join(bad) if bad else ''))
 
+    # 財政調整基金の残高の増減＝決算状況調の積立金＋決算剰余金の積み立て（会議録）−取り崩し
+    ys = cmp_['years']
+    n, ok, bad = 0, 0, []
+    for a, b in zip(ys, ys[1:]):
+        va, vb = cmp_['series'][k][a], cmp_['series'][k][b]
+        n += 1
+        diff = vb['kikin_zaicho'] - va['kikin_zaicho']
+        calc = vb['tsumitate'] + josho[b]['amount'] - vb['torikuzushi']
+        if diff == calc:
+            ok += 1
+        else:
+            bad.append(f'{b}（差{diff - calc:,}千円）')
+    add(g, '小諸市の財政調整基金の残高の増減＝積立金＋決算剰余金の積み立て（議会での説明）−取り崩し', ok == n, n,
+        f'{ok}/{n}（{ys[1]}〜{ys[-1]}）' + ('。不一致：' + '、'.join(bad) if bad else ''))
+
     info = {
         'r7_kessan': sum(1 for p in pj if p.get('r7_kessan') not in (None, '')),
         'r7_budget': sum(1 for p in pj if p.get('r7_budget') not in (None, '')),
         'projects': len(pj),
     }
-    out = {'checks': checks, 'info': info}
+    out = {'checks': checks, 'info': info, 'josho': josho}
     (D / 'checks.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
 
     html = (ROOT / 'index.html').read_text(encoding='utf-8')
