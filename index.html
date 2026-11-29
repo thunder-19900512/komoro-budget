@@ -249,6 +249,10 @@ body { margin: 0; min-height: 100vh; background: var(--mirai-bg-dashboard); colo
 .km-cmp .km-table tr.is-komoro td:first-child { background: #eef8f6; }
 .km-cmp .km-table th { padding: 8px 12px; font-weight: 700; white-space: nowrap; }
 .km-cmp .km-table td:first-child { white-space: nowrap; }
+@media (max-width: 40rem) {
+  .km-cmp .km-table th, .km-cmp .km-table td { padding: 6px 8px; font-size: 12px; }
+  .km-cmp .km-table td:first-child, .km-cmp .km-table th:first-child { white-space: normal; min-width: 7em; max-width: 8.5em; line-height: 1.5; }
+}
 .km-why ol { margin: 8px 0 0; padding-left: 1.4em; }
 .km-why li { margin-bottom: 4px; }
 </style>
@@ -1242,6 +1246,22 @@ dash.draw('kikin', (el) => {
     jl.append(a);
   });
   c2.append(jl);
+  // 令和7年度（速報）：決算状況調が出るまでの仮置き。議会答弁と成果説明書から
+  c2.append(km.mk('h3', null, '令和7年度（速報）'));
+  c2.append(table(['', '令和7年度'], [
+    ['前年度末（令和6年度末）の残高', oku(k.R6 ? k.R6.kikin_zaicho : 4527801)],
+    ['（別枠）前年度の決算の余りの積み立て', yz(450000)],
+    ['財政調整基金の取り崩し', yz(500000)],
+    ['計算上の年度末残高', oku((k.R6 ? k.R6.kikin_zaicho : 4527801) + 450000 - 500000)],
+    ['成果説明書の年度末残高', '44.8億円'],
+  ], -1));
+  const r7 = km.mk('p', 'km-note', '令和7年度は、当初予算で13億8,800万円の取り崩しを予定していましたが、実際に取り崩したのは5億円でした。決算の余りの積み立て4.5億円より取り崩しが0.5億円多く、そのぶん残高が減っています。成果説明書の残高は0.1億円刻みのため、千円単位の検算は、令和7年度の決算状況調（総務省）が出てから行います。令和7年度決算の余りからは、令和8年度に5億7,000万円を積み立てています。出典：');
+  [['取り崩し5億円（令和8年9月定例会 財政課長）', 'council_id=144&schedule_id=4&minute_id=283'], ['5.7億円の積み立て（同 初日 総務部長）', 'council_id=144&schedule_id=2&minute_id=23']].forEach(([t, q], i) => {
+    const a = km.mk('a', null, t); a.href = 'https://ssp.kaigiroku.net/tenant/komoro/MinuteView.html?' + q; a.target = '_blank'; a.rel = 'noopener';
+    if (i) r7.append('・'); r7.append(a);
+  });
+  r7.append('・令和7年度成果説明書の成果指標「財政調整基金残高」');
+  c2.append(r7);
   el.append(c2);
 
   const kk = dash.data('rev_kikin').data;
