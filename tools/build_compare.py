@@ -97,7 +97,25 @@ def indicators(t):
         'kyoiku_pc': pc(pick(mk, r'^十/教育費')),
         'kensetsu_pc': pc(pick(se, r'^六/普通建設事業費')),
         'shokuin_pk': round(num(pick(se, r'職員総数')) / pop * 1000, 2),
+        # 以下は千円のまま（「基金と財政」タブ用。中央値は取らない）
+        'ssk': ssk,
+        'kikin_total': num(pick(sa, r'^積立金現在高$')),
+        'kikin_zaicho': num(pick(sa, r'財政調整基金')),
+        'kikin_gensai': num(pick(sa, r'^減債基金')),
+        'kikin_tokutei': num(pick(sa, r'その他特定目的基金')),
+        'chihosai': num(pick(sa, r'^地方債現在高')),
+        'tannendo': num(pick(g, r'^単年度収支')),
+        'tsumitate': num(pick(g, r'^積立金/\(G\)')),
+        'kuriage': num(pick(g, r'^繰上償還金')),
+        'torikuzushi': num(pick(g, r'^積立金取崩し額')),
+        'jisshitsu_tannendo': num(pick(g, r'^実質単年度収支')),
     }
+
+
+RAW = ['ssk', 'kikin_total', 'kikin_zaicho', 'kikin_gensai', 'kikin_tokutei', 'chihosai',
+       'tannendo', 'tsumitate', 'kuriage', 'torikuzushi', 'jisshitsu_tannendo']
+# 順位を出す指標と、良い向き（-1＝大きいほど良い、1＝小さいほど良い）
+RANK = {'zaiseiryoku': -1, 'keijo': 1, 'jisshitsu_kosai': 1, 'shorai_futan': 1, 'zaicho_ratio': -1}
 
 
 def main():
@@ -114,7 +132,7 @@ def main():
 
     targets = {KOMORO: '小諸市', **KINRIN, **RUIJI}
     years = list(KESSAN)
-    series, median = {c: {} for c in targets}, {}
+    series, median, rank = {c: {} for c in targets}, {}, {}
     profile = {}
     for y, (_, city, town) in KESSAN.items():
         tables = [{**load_table(a), **load_table(b)} for a, b in zip(city, town)]
@@ -125,7 +143,13 @@ def main():
         for c in targets:
             series[c][y] = per[c]
         median[y] = {k: round(statistics.median([per[c][k] for c in selected if c in per and per[c][k] is not None]), 2)
-                     for k in per[KOMORO] if k != 'pop'}
+                     for k in per[KOMORO] if k != 'pop' and k not in RAW}
+        rank[y] = {}
+        for k, sign in RANK.items():
+            vals = [per[c][k] for c in selected if c in per and per[c][k] is not None]
+            me = per[KOMORO][k]
+            rank[y][k] = {'rank': 1 + sum(1 for v in vals if (v - me) * sign < 0), 'n': len(vals),
+                          'ties': sum(1 for v in vals if v == me)}
         if y == 'R6':
             for c in targets:
                 g = tables[0][c]
@@ -133,6 +157,12 @@ def main():
                     'area': pick(g, r'^面積'),
                     'ind1': pick(g, r'第１次'), 'ind2': pick(g, r'第２次'), 'ind3': pick(g, r'第３次'),
                 }
+
+    # 検算：積立金現在高 = 財政調整基金 + 減債基金 + その他特定目的基金（全団体・全年度）
+    bad = [(c, y) for c in targets for y in years
+           if series[c][y]['kikin_total'] != series[c][y]['kikin_zaicho'] + series[c][y]['kikin_gensai'] + series[c][y]['kikin_tokutei']]
+    if bad:
+        raise SystemExit(f'積立金現在高と内訳の合計が合わない: {bad}')
 
     # 高齢化率（65歳以上の割合）
     ws = openpyxl.load_workbook(fetch(AGE), read_only=True, data_only=True).active
@@ -151,6 +181,7 @@ def main():
         'group_selected': len(selected),
         'series': series,
         'median': median,
+        'rank': rank,
         'profile': profile,
     }
     (ROOT / 'data' / 'compare.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
