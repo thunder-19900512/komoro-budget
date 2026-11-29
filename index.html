@@ -1256,7 +1256,7 @@ dash.draw('kikin', (el) => {
   if (pj) {
     c3.append(km.mk('h3', null, '積み立て（歳出）'));
     c3.append(table(['', '令和8年度', '令和7年度'], [[pj.name, km.yen(pj.amount), pj.r7_budget ? km.yen(pj.r7_budget) : '—']], -1));
-    if (pj.r7_kessan) c3.append(km.mk('p', 'km-note', `令和7年度は、当初予算 ${km.yen(pj.r7_budget)} に対して、決算（成果説明書の事業費）は ${km.yen(pj.r7_kessan)} でした。年度の途中の補正予算で積み増しています。`));
+    if (pj.r7_kessan) c3.append(km.mk('p', 'km-note', `令和7年度は、当初予算 ${km.yen(pj.r7_budget)} に対して、決算（成果説明書の事業費）は ${km.yen(pj.r7_kessan)} でした。増えた分の多くは学校建設準備基金への積み立てで、9月の補正予算で4億円、3月の補正予算で1億円を積んでいます（学校再編の費用に備えるもの）。前年度の決算の余りを財政調整基金に積んだ4.5億円は、この事業費には入っていません。余りを5億円ずつ積んだ令和5・6年度も、この事業費は1,000万円未満でした。`));
   }
   el.append(c3);
 
