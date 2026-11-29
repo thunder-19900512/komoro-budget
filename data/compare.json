@@ -53,7 +53,18 @@
     "minsei_pc": 142992,
     "kyoiku_pc": 50772,
     "kensetsu_pc": 88431,
-    "shokuin_pk": 6.98
+    "shokuin_pk": 6.98,
+    "ssk": 10325888,
+    "kikin_total": 6778920,
+    "kikin_zaicho": 2775568,
+    "kikin_gensai": 1318335,
+    "kikin_tokutei": 2685017,
+    "chihosai": 19939801,
+    "tannendo": 83109,
+    "tsumitate": 200893,
+    "kuriage": 47884,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 331886
    },
    "R3": {
     "pop": 41756,
@@ -69,7 +80,18 @@
     "minsei_pc": 181695,
     "kyoiku_pc": 45446,
     "kensetsu_pc": 67489,
-    "shokuin_pk": 7.02
+    "shokuin_pk": 7.02,
+    "ssk": 10801784,
+    "kikin_total": 7460809,
+    "kikin_zaicho": 3649406,
+    "kikin_gensai": 1228938,
+    "kikin_tokutei": 2582465,
+    "chihosai": 20014769,
+    "tannendo": -36064,
+    "tsumitate": 503838,
+    "kuriage": 129020,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 596794
    },
    "R4": {
     "pop": 41623,
@@ -85,7 +107,18 @@
     "minsei_pc": 160664,
     "kyoiku_pc": 45795,
     "kensetsu_pc": 31975,
-    "shokuin_pk": 7.02
+    "shokuin_pk": 7.02,
+    "ssk": 10709026,
+    "kikin_total": 8210322,
+    "kikin_zaicho": 4051476,
+    "kikin_gensai": 1218244,
+    "kikin_tokutei": 2940602,
+    "chihosai": 18941676,
+    "tannendo": 102000,
+    "tsumitate": 2070,
+    "kuriage": 12676,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 116746
    },
    "R5": {
     "pop": 41521,
@@ -101,7 +134,18 @@
     "minsei_pc": 170553,
     "kyoiku_pc": 35843,
     "kensetsu_pc": 38608,
-    "shokuin_pk": 7.03
+    "shokuin_pk": 7.03,
+    "ssk": 10893287,
+    "kikin_total": 8018646,
+    "kikin_zaicho": 4024525,
+    "kikin_gensai": 1173499,
+    "kikin_tokutei": 2820622,
+    "chihosai": 17722672,
+    "tannendo": -34738,
+    "tsumitate": 3049,
+    "kuriage": 46906,
+    "torikuzushi": 530000,
+    "jisshitsu_tannendo": -514783
    },
    "R6": {
     "pop": 41248,
@@ -117,7 +161,18 @@
     "minsei_pc": 171612,
     "kyoiku_pc": 43143,
     "kensetsu_pc": 39645,
-    "shokuin_pk": 7.35
+    "shokuin_pk": 7.35,
+    "ssk": 11058227,
+    "kikin_total": 8347620,
+    "kikin_zaicho": 4527801,
+    "kikin_gensai": 1111855,
+    "kikin_tokutei": 2707964,
+    "chihosai": 16449060,
+    "tannendo": -127931,
+    "tsumitate": 3276,
+    "kuriage": 63836,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": -60819
    }
   },
   "202037": {
@@ -135,7 +190,18 @@
     "minsei_pc": 147961,
     "kyoiku_pc": 40267,
     "kensetsu_pc": 79518,
-    "shokuin_pk": 7.29
+    "shokuin_pk": 7.29,
+    "ssk": 40462521,
+    "kikin_total": 19776075,
+    "kikin_zaicho": 3609204,
+    "kikin_gensai": 4759539,
+    "kikin_tokutei": 11407332,
+    "chihosai": 67061075,
+    "tannendo": -368587,
+    "tsumitate": 0,
+    "kuriage": 0,
+    "torikuzushi": 300000,
+    "jisshitsu_tannendo": -668587
    },
    "R3": {
     "pop": 154615,
@@ -151,7 +217,18 @@
     "minsei_pc": 171748,
     "kyoiku_pc": 41177,
     "kensetsu_pc": 37377,
-    "shokuin_pk": 7.34
+    "shokuin_pk": 7.34,
+    "ssk": 41150324,
+    "kikin_total": 21255841,
+    "kikin_zaicho": 4073814,
+    "kikin_gensai": 5484230,
+    "kikin_tokutei": 11697797,
+    "chihosai": 66623907,
+    "tannendo": 1019418,
+    "tsumitate": 464610,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 1484028
    },
    "R4": {
     "pop": 153507,
@@ -167,7 +244,18 @@
     "minsei_pc": 161786,
     "kyoiku_pc": 41665,
     "kensetsu_pc": 39555,
-    "shokuin_pk": 7.47
+    "shokuin_pk": 7.47,
+    "ssk": 40430736,
+    "kikin_total": 21692811,
+    "kikin_zaicho": 4173814,
+    "kikin_gensai": 5485305,
+    "kikin_tokutei": 12033692,
+    "chihosai": 64033993,
+    "tannendo": -152709,
+    "tsumitate": 100000,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": -52709
    },
    "R5": {
     "pop": 152484,
@@ -183,7 +271,18 @@
     "minsei_pc": 171447,
     "kyoiku_pc": 63321,
     "kensetsu_pc": 63771,
-    "shokuin_pk": 7.64
+    "shokuin_pk": 7.64,
+    "ssk": 41026384,
+    "kikin_total": 21625545,
+    "kikin_zaicho": 4173814,
+    "kikin_gensai": 5109958,
+    "kikin_tokutei": 12341773,
+    "chihosai": 62834303,
+    "tannendo": -195654,
+    "tsumitate": 0,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": -195654
    },
    "R6": {
     "pop": 151540,
@@ -199,7 +298,18 @@
     "minsei_pc": 180613,
     "kyoiku_pc": 59910,
     "kensetsu_pc": 57907,
-    "shokuin_pk": 7.72
+    "shokuin_pk": 7.72,
+    "ssk": 41815772,
+    "kikin_total": 20652016,
+    "kikin_zaicho": 3773814,
+    "kikin_gensai": 4869963,
+    "kikin_tokutei": 12008239,
+    "chihosai": 60725569,
+    "tannendo": -252502,
+    "tsumitate": 0,
+    "kuriage": 0,
+    "torikuzushi": 400000,
+    "jisshitsu_tannendo": -652502
    }
   },
   "202177": {
@@ -217,7 +327,18 @@
     "minsei_pc": 147645,
     "kyoiku_pc": 60237,
     "kensetsu_pc": 80299,
-    "shokuin_pk": 7.34
+    "shokuin_pk": 7.34,
+    "ssk": 28170338,
+    "kikin_total": 29568196,
+    "kikin_zaicho": 7045656,
+    "kikin_gensai": 4138378,
+    "kikin_tokutei": 18384162,
+    "chihosai": 45912419,
+    "tannendo": -116919,
+    "tsumitate": 12962,
+    "kuriage": 916601,
+    "torikuzushi": 420000,
+    "jisshitsu_tannendo": 392644
    },
    "R3": {
     "pop": 98439,
@@ -233,7 +354,18 @@
     "minsei_pc": 176085,
     "kyoiku_pc": 86653,
     "kensetsu_pc": 88495,
-    "shokuin_pk": 7.35
+    "shokuin_pk": 7.35,
+    "ssk": 28776214,
+    "kikin_total": 33071752,
+    "kikin_zaicho": 7139263,
+    "kikin_gensai": 4840791,
+    "kikin_tokutei": 21091698,
+    "chihosai": 46434989,
+    "tannendo": 535281,
+    "tsumitate": 93607,
+    "kuriage": 653330,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 1282218
    },
    "R4": {
     "pop": 98198,
@@ -249,7 +381,18 @@
     "minsei_pc": 164483,
     "kyoiku_pc": 104662,
     "kensetsu_pc": 120158,
-    "shokuin_pk": 7.34
+    "shokuin_pk": 7.34,
+    "ssk": 28653384,
+    "kikin_total": 34211695,
+    "kikin_zaicho": 7352986,
+    "kikin_gensai": 5343207,
+    "kikin_tokutei": 21515502,
+    "chihosai": 45967370,
+    "tannendo": -434023,
+    "tsumitate": 213723,
+    "kuriage": 998189,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 777889
    },
    "R5": {
     "pop": 97676,
@@ -265,7 +408,18 @@
     "minsei_pc": 178003,
     "kyoiku_pc": 61784,
     "kensetsu_pc": 55694,
-    "shokuin_pk": 7.43
+    "shokuin_pk": 7.43,
+    "ssk": 29175534,
+    "kikin_total": 34779503,
+    "kikin_zaicho": 7370075,
+    "kikin_gensai": 5346389,
+    "kikin_tokutei": 22063039,
+    "chihosai": 42666054,
+    "tannendo": -46717,
+    "tsumitate": 17089,
+    "kuriage": 998778,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 969150
    },
    "R6": {
     "pop": 97380,
@@ -281,7 +435,18 @@
     "minsei_pc": 178812,
     "kyoiku_pc": 74241,
     "kensetsu_pc": 70581,
-    "shokuin_pk": 7.46
+    "shokuin_pk": 7.46,
+    "ssk": 29952779,
+    "kikin_total": 34909294,
+    "kikin_zaicho": 7392317,
+    "kikin_gensai": 5350755,
+    "kikin_tokutei": 22166222,
+    "chihosai": 39619085,
+    "tannendo": 411195,
+    "tsumitate": 22242,
+    "kuriage": 998355,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 1431792
    }
   },
   "202193": {
@@ -299,7 +464,18 @@
     "minsei_pc": 149885,
     "kyoiku_pc": 45492,
     "kensetsu_pc": 33526,
-    "shokuin_pk": 8.35
+    "shokuin_pk": 8.35,
+    "ssk": 9070301,
+    "kikin_total": 3947464,
+    "kikin_zaicho": 903595,
+    "kikin_gensai": 362079,
+    "kikin_tokutei": 2681790,
+    "chihosai": 19436128,
+    "tannendo": 84396,
+    "tsumitate": 108368,
+    "kuriage": 6000,
+    "torikuzushi": 381998,
+    "jisshitsu_tannendo": -183234
    },
    "R3": {
     "pop": 29677,
@@ -315,7 +491,18 @@
     "minsei_pc": 171855,
     "kyoiku_pc": 45834,
     "kensetsu_pc": 64185,
-    "shokuin_pk": 8.42
+    "shokuin_pk": 8.42,
+    "ssk": 9464979,
+    "kikin_total": 4663641,
+    "kikin_zaicho": 1608009,
+    "kikin_gensai": 523872,
+    "kikin_tokutei": 2531760,
+    "chihosai": 19094583,
+    "tannendo": 126179,
+    "tsumitate": 414015,
+    "kuriage": 19649,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 559843
    },
    "R4": {
     "pop": 29557,
@@ -331,7 +518,18 @@
     "minsei_pc": 167393,
     "kyoiku_pc": 38330,
     "kensetsu_pc": 38329,
-    "shokuin_pk": 8.73
+    "shokuin_pk": 8.73,
+    "ssk": 9235803,
+    "kikin_total": 4904821,
+    "kikin_zaicho": 2054705,
+    "kikin_gensai": 495428,
+    "kikin_tokutei": 2354688,
+    "chihosai": 17958188,
+    "tannendo": 50495,
+    "tsumitate": 95335,
+    "kuriage": 49744,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 195574
    },
    "R5": {
     "pop": 29256,
@@ -347,7 +545,18 @@
     "minsei_pc": 183991,
     "kyoiku_pc": 38035,
     "kensetsu_pc": 42003,
-    "shokuin_pk": 8.78
+    "shokuin_pk": 8.78,
+    "ssk": 9379667,
+    "kikin_total": 4429646,
+    "kikin_zaicho": 2314232,
+    "kikin_gensai": 305798,
+    "kikin_tokutei": 1809616,
+    "chihosai": 16047105,
+    "tannendo": -212223,
+    "tsumitate": 20720,
+    "kuriage": 758076,
+    "torikuzushi": 138662,
+    "jisshitsu_tannendo": 427911
    },
    "R6": {
     "pop": 28958,
@@ -363,7 +572,18 @@
     "minsei_pc": 197741,
     "kyoiku_pc": 54630,
     "kensetsu_pc": 51510,
-    "shokuin_pk": 9.08
+    "shokuin_pk": 9.08,
+    "ssk": 9574631,
+    "kikin_total": 3786247,
+    "kikin_zaicho": 1993975,
+    "kikin_gensai": 250669,
+    "kikin_tokutei": 1541603,
+    "chihosai": 14895007,
+    "tannendo": 147677,
+    "tsumitate": 70005,
+    "kuriage": 17157,
+    "torikuzushi": 662682,
+    "jisshitsu_tannendo": -427843
    }
   },
   "203211": {
@@ -381,7 +601,18 @@
     "minsei_pc": 137972,
     "kyoiku_pc": 83926,
     "kensetsu_pc": 84175,
-    "shokuin_pk": 12.19
+    "shokuin_pk": 12.19,
+    "ssk": 9151352,
+    "kikin_total": 8011907,
+    "kikin_zaicho": 4887921,
+    "kikin_gensai": 89692,
+    "kikin_tokutei": 3034294,
+    "chihosai": 2420455,
+    "tannendo": -29853,
+    "tsumitate": 1624460,
+    "kuriage": 0,
+    "torikuzushi": 1650000,
+    "jisshitsu_tannendo": -55393
    },
    "R3": {
     "pop": 21231,
@@ -397,7 +628,18 @@
     "minsei_pc": 175703,
     "kyoiku_pc": 82615,
     "kensetsu_pc": 80508,
-    "shokuin_pk": 12.01
+    "shokuin_pk": 12.01,
+    "ssk": 9275597,
+    "kikin_total": 9992137,
+    "kikin_zaicho": 5334997,
+    "kikin_gensai": 67737,
+    "kikin_tokutei": 4589403,
+    "chihosai": 2123893,
+    "tannendo": 216839,
+    "tsumitate": 777076,
+    "kuriage": 0,
+    "torikuzushi": 330000,
+    "jisshitsu_tannendo": 663915
    },
    "R4": {
     "pop": 21510,
@@ -413,7 +655,18 @@
     "minsei_pc": 164693,
     "kyoiku_pc": 111679,
     "kensetsu_pc": 95126,
-    "shokuin_pk": 11.85
+    "shokuin_pk": 11.85,
+    "ssk": 9802873,
+    "kikin_total": 10375537,
+    "kikin_zaicho": 5668099,
+    "kikin_gensai": 31768,
+    "kikin_tokutei": 4675670,
+    "chihosai": 1790142,
+    "tannendo": 35910,
+    "tsumitate": 1113102,
+    "kuriage": 0,
+    "torikuzushi": 780000,
+    "jisshitsu_tannendo": 369012
    },
    "R5": {
     "pop": 21599,
@@ -429,7 +682,18 @@
     "minsei_pc": 179516,
     "kyoiku_pc": 143024,
     "kensetsu_pc": 91762,
-    "shokuin_pk": 11.85
+    "shokuin_pk": 11.85,
+    "ssk": 10277813,
+    "kikin_total": 11859196,
+    "kikin_zaicho": 6400121,
+    "kikin_gensai": 14082,
+    "kikin_tokutei": 5444993,
+    "chihosai": 1530678,
+    "tannendo": -31444,
+    "tsumitate": 972022,
+    "kuriage": 0,
+    "torikuzushi": 240000,
+    "jisshitsu_tannendo": 700578
    },
    "R6": {
     "pop": 21752,
@@ -445,7 +709,18 @@
     "minsei_pc": 164097,
     "kyoiku_pc": 186198,
     "kensetsu_pc": 134381,
-    "shokuin_pk": 12.5
+    "shokuin_pk": 12.5,
+    "ssk": 11175298,
+    "kikin_total": 13138130,
+    "kikin_zaicho": 6685372,
+    "kikin_gensai": 12688,
+    "kikin_tokutei": 6440070,
+    "chihosai": 1633060,
+    "tannendo": 19465,
+    "tsumitate": 933251,
+    "kuriage": 0,
+    "torikuzushi": 648000,
+    "jisshitsu_tannendo": 304716
    }
   },
   "203238": {
@@ -463,7 +738,18 @@
     "minsei_pc": 108247,
     "kyoiku_pc": 39937,
     "kensetsu_pc": 25089,
-    "shokuin_pk": 8.63
+    "shokuin_pk": 8.63,
+    "ssk": 4206963,
+    "kikin_total": 4038031,
+    "kikin_zaicho": 2710900,
+    "kikin_gensai": 341639,
+    "kikin_tokutei": 985492,
+    "chihosai": 5590759,
+    "tannendo": 1045,
+    "tsumitate": 5700,
+    "kuriage": 0,
+    "torikuzushi": 110000,
+    "jisshitsu_tannendo": -103255
    },
    "R3": {
     "pop": 16052,
@@ -479,7 +765,18 @@
     "minsei_pc": 149245,
     "kyoiku_pc": 38963,
     "kensetsu_pc": 27971,
-    "shokuin_pk": 8.53
+    "shokuin_pk": 8.53,
+    "ssk": 4490916,
+    "kikin_total": 4603768,
+    "kikin_zaicho": 2896840,
+    "kikin_gensai": 428542,
+    "kikin_tokutei": 1278386,
+    "chihosai": 5170911,
+    "tannendo": 223464,
+    "tsumitate": 5940,
+    "kuriage": 112943,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 342347
    },
    "R4": {
     "pop": 16221,
@@ -495,7 +792,18 @@
     "minsei_pc": 140970,
     "kyoiku_pc": 57698,
     "kensetsu_pc": 39865,
-    "shokuin_pk": 8.14
+    "shokuin_pk": 8.14,
+    "ssk": 4399351,
+    "kikin_total": 4934017,
+    "kikin_zaicho": 2501040,
+    "kikin_gensai": 428792,
+    "kikin_tokutei": 2004185,
+    "chihosai": 4828508,
+    "tannendo": 222127,
+    "tsumitate": 5100,
+    "kuriage": 0,
+    "torikuzushi": 660900,
+    "jisshitsu_tannendo": -433673
    },
    "R5": {
     "pop": 16551,
@@ -511,7 +819,18 @@
     "minsei_pc": 149207,
     "kyoiku_pc": 52983,
     "kensetsu_pc": 62804,
-    "shokuin_pk": 8.1
+    "shokuin_pk": 8.1,
+    "ssk": 4528925,
+    "kikin_total": 5752306,
+    "kikin_zaicho": 2503640,
+    "kikin_gensai": 428992,
+    "kikin_tokutei": 2819674,
+    "chihosai": 4603931,
+    "tannendo": -310643,
+    "tsumitate": 8600,
+    "kuriage": 0,
+    "torikuzushi": 356000,
+    "jisshitsu_tannendo": -658043
    },
    "R6": {
     "pop": 16770,
@@ -527,7 +846,18 @@
     "minsei_pc": 156699,
     "kyoiku_pc": 39054,
     "kensetsu_pc": 75147,
-    "shokuin_pk": 8.77
+    "shokuin_pk": 8.77,
+    "ssk": 4693572,
+    "kikin_total": 6095476,
+    "kikin_zaicho": 2714140,
+    "kikin_gensai": 429222,
+    "kikin_tokutei": 2952114,
+    "chihosai": 4675887,
+    "tannendo": 75638,
+    "tsumitate": 10500,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 86138
    }
   },
   "203246": {
@@ -545,7 +875,18 @@
     "minsei_pc": 152839,
     "kyoiku_pc": 63345,
     "kensetsu_pc": 54440,
-    "shokuin_pk": 12.32
+    "shokuin_pk": 12.32,
+    "ssk": 2905921,
+    "kikin_total": 4130762,
+    "kikin_zaicho": 1227199,
+    "kikin_gensai": 79238,
+    "kikin_tokutei": 2824325,
+    "chihosai": 2813814,
+    "tannendo": -75715,
+    "tsumitate": 948,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": -74767
    },
    "R3": {
     "pop": 6970,
@@ -561,7 +902,18 @@
     "minsei_pc": 180101,
     "kyoiku_pc": 54290,
     "kensetsu_pc": 89410,
-    "shokuin_pk": 12.48
+    "shokuin_pk": 12.48,
+    "ssk": 3107465,
+    "kikin_total": 4285329,
+    "kikin_zaicho": 1228565,
+    "kikin_gensai": 79326,
+    "kikin_tokutei": 2977438,
+    "chihosai": 3030632,
+    "tannendo": 76198,
+    "tsumitate": 1366,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 77564
    },
    "R4": {
     "pop": 6843,
@@ -577,7 +929,18 @@
     "minsei_pc": 173961,
     "kyoiku_pc": 53565,
     "kensetsu_pc": 87639,
-    "shokuin_pk": 13.01
+    "shokuin_pk": 13.01,
+    "ssk": 3055486,
+    "kikin_total": 4617449,
+    "kikin_zaicho": 1230314,
+    "kikin_gensai": 79440,
+    "kikin_tokutei": 3307695,
+    "chihosai": 3092572,
+    "tannendo": 83800,
+    "tsumitate": 1750,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 85550
    },
    "R5": {
     "pop": 6724,
@@ -593,7 +956,18 @@
     "minsei_pc": 182688,
     "kyoiku_pc": 76496,
     "kensetsu_pc": 132526,
-    "shokuin_pk": 13.24
+    "shokuin_pk": 13.24,
+    "ssk": 3042723,
+    "kikin_total": 4502213,
+    "kikin_zaicho": 1222598,
+    "kikin_gensai": 22024,
+    "kikin_tokutei": 3257591,
+    "chihosai": 3349370,
+    "tannendo": 32712,
+    "tsumitate": 2284,
+    "kuriage": 86093,
+    "torikuzushi": 10000,
+    "jisshitsu_tannendo": 111089
    },
    "R6": {
     "pop": 6674,
@@ -609,7 +983,18 @@
     "minsei_pc": 188446,
     "kyoiku_pc": 71515,
     "kensetsu_pc": 139840,
-    "shokuin_pk": 13.04
+    "shokuin_pk": 13.04,
+    "ssk": 3167496,
+    "kikin_total": 4697764,
+    "kikin_zaicho": 1226602,
+    "kikin_gensai": 31726,
+    "kikin_tokutei": 3439436,
+    "chihosai": 3670799,
+    "tannendo": -167966,
+    "tsumitate": 4004,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": -163962
    }
   },
   "202070": {
@@ -627,7 +1012,18 @@
     "minsei_pc": 142762,
     "kyoiku_pc": 117784,
     "kensetsu_pc": 113106,
-    "shokuin_pk": 8.42
+    "shokuin_pk": 8.42,
+    "ssk": 12405253,
+    "kikin_total": 5374565,
+    "kikin_zaicho": 2911518,
+    "kikin_gensai": 56798,
+    "kikin_tokutei": 2406249,
+    "chihosai": 18840416,
+    "tannendo": 756631,
+    "tsumitate": 299513,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 1056144
    },
    "R3": {
     "pop": 50062,
@@ -643,7 +1039,18 @@
     "minsei_pc": 169634,
     "kyoiku_pc": 81711,
     "kensetsu_pc": 115821,
-    "shokuin_pk": 8.47
+    "shokuin_pk": 8.47,
+    "ssk": 12963310,
+    "kikin_total": 7004051,
+    "kikin_zaicho": 2953883,
+    "kikin_gensai": 280037,
+    "kikin_tokutei": 3770131,
+    "chihosai": 20833774,
+    "tannendo": 97252,
+    "tsumitate": 542365,
+    "kuriage": 0,
+    "torikuzushi": 500000,
+    "jisshitsu_tannendo": 139617
    },
    "R4": {
     "pop": 49776,
@@ -659,7 +1066,18 @@
     "minsei_pc": 170201,
     "kyoiku_pc": 54971,
     "kensetsu_pc": 84526,
-    "shokuin_pk": 8.58
+    "shokuin_pk": 8.58,
+    "ssk": 12908086,
+    "kikin_total": 8908798,
+    "kikin_zaicho": 3475889,
+    "kikin_gensai": 1114229,
+    "kikin_tokutei": 4318680,
+    "chihosai": 20801993,
+    "tannendo": -70714,
+    "tsumitate": 522006,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 451292
    },
    "R5": {
     "pop": 49582,
@@ -675,7 +1093,18 @@
     "minsei_pc": 171164,
     "kyoiku_pc": 56328,
     "kensetsu_pc": 62418,
-    "shokuin_pk": 8.63
+    "shokuin_pk": 8.63,
+    "ssk": 13074758,
+    "kikin_total": 10130965,
+    "kikin_zaicho": 3663152,
+    "kikin_gensai": 1460119,
+    "kikin_tokutei": 5007694,
+    "chihosai": 20326427,
+    "tannendo": -35469,
+    "tsumitate": 474427,
+    "kuriage": 0,
+    "torikuzushi": 287164,
+    "jisshitsu_tannendo": 151794
    },
    "R6": {
     "pop": 49149,
@@ -691,7 +1120,18 @@
     "minsei_pc": 181778,
     "kyoiku_pc": 62583,
     "kensetsu_pc": 59823,
-    "shokuin_pk": 9.05
+    "shokuin_pk": 9.05,
+    "ssk": 13504375,
+    "kikin_total": 11500587,
+    "kikin_zaicho": 3782278,
+    "kikin_gensai": 1447502,
+    "kikin_tokutei": 6270807,
+    "chihosai": 19181629,
+    "tannendo": -298362,
+    "tsumitate": 119126,
+    "kuriage": 487118,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 307882
    }
   },
   "062111": {
@@ -709,7 +1149,18 @@
     "minsei_pc": 147141,
     "kyoiku_pc": 85413,
     "kensetsu_pc": 78359,
-    "shokuin_pk": 6.94
+    "shokuin_pk": 6.94,
+    "ssk": 11476358,
+    "kikin_total": 5525344,
+    "kikin_zaicho": 2274012,
+    "kikin_gensai": 513289,
+    "kikin_tokutei": 2738043,
+    "chihosai": 19909052,
+    "tannendo": 50063,
+    "tsumitate": 352,
+    "kuriage": 100000,
+    "torikuzushi": 250000,
+    "jisshitsu_tannendo": -99585
    },
    "R3": {
     "pop": 47950,
@@ -725,7 +1176,18 @@
     "minsei_pc": 181581,
     "kyoiku_pc": 55828,
     "kensetsu_pc": 61558,
-    "shokuin_pk": 6.92
+    "shokuin_pk": 6.92,
+    "ssk": 11975093,
+    "kikin_total": 6266347,
+    "kikin_zaicho": 2543132,
+    "kikin_gensai": 762716,
+    "kikin_tokutei": 2960499,
+    "chihosai": 20539142,
+    "tannendo": 532832,
+    "tsumitate": 269120,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 801952
    },
    "R4": {
     "pop": 47982,
@@ -741,7 +1203,18 @@
     "minsei_pc": 160661,
     "kyoiku_pc": 58363,
     "kensetsu_pc": 51203,
-    "shokuin_pk": 7.17
+    "shokuin_pk": 7.17,
+    "ssk": 12022222,
+    "kikin_total": 6966164,
+    "kikin_zaicho": 2543533,
+    "kikin_gensai": 762859,
+    "kikin_tokutei": 3659772,
+    "chihosai": 19935326,
+    "tannendo": -222322,
+    "tsumitate": 401,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": -221921
    },
    "R5": {
     "pop": 47830,
@@ -757,7 +1230,18 @@
     "minsei_pc": 165838,
     "kyoiku_pc": 57432,
     "kensetsu_pc": 48246,
-    "shokuin_pk": 7.02
+    "shokuin_pk": 7.02,
+    "ssk": 12449809,
+    "kikin_total": 7247887,
+    "kikin_zaicho": 2543889,
+    "kikin_gensai": 814490,
+    "kikin_tokutei": 3889508,
+    "chihosai": 18887881,
+    "tannendo": -105874,
+    "tsumitate": 356,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": -105518
    },
    "R6": {
     "pop": 47631,
@@ -773,7 +1257,18 @@
     "minsei_pc": 183024,
     "kyoiku_pc": 61525,
     "kensetsu_pc": 75424,
-    "shokuin_pk": 7.08
+    "shokuin_pk": 7.08,
+    "ssk": 12793115,
+    "kikin_total": 6922095,
+    "kikin_zaicho": 2544653,
+    "kikin_gensai": 683292,
+    "kikin_tokutei": 3694150,
+    "chihosai": 18300051,
+    "tannendo": -242637,
+    "tsumitate": 764,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": -241873
    }
   },
   "082368": {
@@ -791,7 +1286,18 @@
     "minsei_pc": 147343,
     "kyoiku_pc": 100833,
     "kensetsu_pc": 116661,
-    "shokuin_pk": 9.37
+    "shokuin_pk": 9.37,
+    "ssk": 13418692,
+    "kikin_total": 8094707,
+    "kikin_zaicho": 2871858,
+    "kikin_gensai": 1698336,
+    "kikin_tokutei": 3524513,
+    "chihosai": 28352888,
+    "tannendo": -209776,
+    "tsumitate": 219610,
+    "kuriage": 159159,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 168993
    },
    "R3": {
     "pop": 49445,
@@ -807,7 +1313,18 @@
     "minsei_pc": 173239,
     "kyoiku_pc": 95937,
     "kensetsu_pc": 90021,
-    "shokuin_pk": 9.53
+    "shokuin_pk": 9.53,
+    "ssk": 13907403,
+    "kikin_total": 9559473,
+    "kikin_zaicho": 2998747,
+    "kikin_gensai": 1829658,
+    "kikin_tokutei": 4731068,
+    "chihosai": 28621878,
+    "tannendo": 567561,
+    "tsumitate": 126889,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 694450
    },
    "R4": {
     "pop": 49224,
@@ -823,7 +1340,18 @@
     "minsei_pc": 165932,
     "kyoiku_pc": 55931,
     "kensetsu_pc": 39795,
-    "shokuin_pk": 9.57
+    "shokuin_pk": 9.57,
+    "ssk": 13718770,
+    "kikin_total": 10110382,
+    "kikin_zaicho": 3001111,
+    "kikin_gensai": 1530675,
+    "kikin_tokutei": 5578596,
+    "chihosai": 26705289,
+    "tannendo": -412566,
+    "tsumitate": 2364,
+    "kuriage": 323033,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": -87169
    },
    "R5": {
     "pop": 48797,
@@ -839,7 +1367,18 @@
     "minsei_pc": 170308,
     "kyoiku_pc": 51432,
     "kensetsu_pc": 29837,
-    "shokuin_pk": 9.43
+    "shokuin_pk": 9.43,
+    "ssk": 13958234,
+    "kikin_total": 9723740,
+    "kikin_zaicho": 2564888,
+    "kikin_gensai": 1448717,
+    "kikin_tokutei": 5710135,
+    "chihosai": 24873422,
+    "tannendo": 163119,
+    "tsumitate": 2521,
+    "kuriage": 0,
+    "torikuzushi": 438744,
+    "jisshitsu_tannendo": -273104
    },
    "R6": {
     "pop": 48482,
@@ -855,7 +1394,18 @@
     "minsei_pc": 185229,
     "kyoiku_pc": 74487,
     "kensetsu_pc": 34334,
-    "shokuin_pk": 9.55
+    "shokuin_pk": 9.55,
+    "ssk": 14218217,
+    "kikin_total": 9124631,
+    "kikin_zaicho": 2567089,
+    "kikin_gensai": 1237554,
+    "kikin_tokutei": 5319988,
+    "chihosai": 22699187,
+    "tannendo": 12332,
+    "tsumitate": 2201,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 14533
    }
   },
   "082309": {
@@ -873,7 +1423,18 @@
     "minsei_pc": 148595,
     "kyoiku_pc": 62331,
     "kensetsu_pc": 52229,
-    "shokuin_pk": 9.13
+    "shokuin_pk": 9.13,
+    "ssk": 11188601,
+    "kikin_total": 5884058,
+    "kikin_zaicho": 1231553,
+    "kikin_gensai": 2589860,
+    "kikin_tokutei": 2062645,
+    "chihosai": 19320681,
+    "tannendo": 39285,
+    "tsumitate": 2532,
+    "kuriage": 0,
+    "torikuzushi": 300000,
+    "jisshitsu_tannendo": -258183
    },
    "R3": {
     "pop": 40737,
@@ -889,7 +1450,18 @@
     "minsei_pc": 178990,
     "kyoiku_pc": 75648,
     "kensetsu_pc": 88344,
-    "shokuin_pk": 9.23
+    "shokuin_pk": 9.23,
+    "ssk": 11636339,
+    "kikin_total": 5927424,
+    "kikin_zaicho": 1243923,
+    "kikin_gensai": 2797683,
+    "kikin_tokutei": 1885818,
+    "chihosai": 20122955,
+    "tannendo": 654831,
+    "tsumitate": 12370,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 667201
    },
    "R4": {
     "pop": 40628,
@@ -905,7 +1477,18 @@
     "minsei_pc": 164786,
     "kyoiku_pc": 52896,
     "kensetsu_pc": 78553,
-    "shokuin_pk": 9.13
+    "shokuin_pk": 9.13,
+    "ssk": 11348894,
+    "kikin_total": 5928923,
+    "kikin_zaicho": 1245060,
+    "kikin_gensai": 2801865,
+    "kikin_tokutei": 1881998,
+    "chihosai": 19973464,
+    "tannendo": -516122,
+    "tsumitate": 1137,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": -514985
    },
    "R5": {
     "pop": 40369,
@@ -921,7 +1504,18 @@
     "minsei_pc": 165939,
     "kyoiku_pc": 66221,
     "kensetsu_pc": 48837,
-    "shokuin_pk": 8.97
+    "shokuin_pk": 8.97,
+    "ssk": 11486334,
+    "kikin_total": 5264412,
+    "kikin_zaicho": 607743,
+    "kikin_gensai": 2860505,
+    "kikin_tokutei": 1796164,
+    "chihosai": 19321880,
+    "tannendo": 25913,
+    "tsumitate": 1123,
+    "kuriage": 0,
+    "torikuzushi": 638441,
+    "jisshitsu_tannendo": -611405
    },
    "R6": {
     "pop": 39893,
@@ -937,7 +1531,18 @@
     "minsei_pc": 170500,
     "kyoiku_pc": 43748,
     "kensetsu_pc": 40297,
-    "shokuin_pk": 9.0
+    "shokuin_pk": 9.0,
+    "ssk": 11671078,
+    "kikin_total": 5536791,
+    "kikin_zaicho": 908454,
+    "kikin_gensai": 2937188,
+    "kikin_tokutei": 1691149,
+    "chihosai": 18638184,
+    "tannendo": 37258,
+    "tsumitate": 300711,
+    "kuriage": 0,
+    "torikuzushi": 0,
+    "jisshitsu_tannendo": 337969
    }
   }
  },
@@ -1016,6 +1621,143 @@
    "kyoiku_pc": 73797.5,
    "kensetsu_pc": 92574.0,
    "shokuin_pk": 10.89
+  }
+ },
+ "rank": {
+  "R2": {
+   "zaiseiryoku": {
+    "rank": 10,
+    "n": 124,
+    "ties": 3
+   },
+   "keijo": {
+    "rank": 25,
+    "n": 124,
+    "ties": 1
+   },
+   "jisshitsu_kosai": {
+    "rank": 27,
+    "n": 124,
+    "ties": 5
+   },
+   "shorai_futan": {
+    "rank": 43,
+    "n": 124,
+    "ties": 1
+   },
+   "zaicho_ratio": {
+    "rank": 29,
+    "n": 124,
+    "ties": 1
+   }
+  },
+  "R3": {
+   "zaiseiryoku": {
+    "rank": 9,
+    "n": 124,
+    "ties": 1
+   },
+   "keijo": {
+    "rank": 62,
+    "n": 124,
+    "ties": 3
+   },
+   "jisshitsu_kosai": {
+    "rank": 34,
+    "n": 124,
+    "ties": 3
+   },
+   "shorai_futan": {
+    "rank": 44,
+    "n": 124,
+    "ties": 1
+   },
+   "zaicho_ratio": {
+    "rank": 21,
+    "n": 124,
+    "ties": 2
+   }
+  },
+  "R4": {
+   "zaiseiryoku": {
+    "rank": 8,
+    "n": 124,
+    "ties": 1
+   },
+   "keijo": {
+    "rank": 66,
+    "n": 124,
+    "ties": 2
+   },
+   "jisshitsu_kosai": {
+    "rank": 34,
+    "n": 124,
+    "ties": 1
+   },
+   "shorai_futan": {
+    "rank": 1,
+    "n": 124,
+    "ties": 42
+   },
+   "zaicho_ratio": {
+    "rank": 18,
+    "n": 124,
+    "ties": 1
+   }
+  },
+  "R5": {
+   "zaiseiryoku": {
+    "rank": 6,
+    "n": 124,
+    "ties": 1
+   },
+   "keijo": {
+    "rank": 88,
+    "n": 124,
+    "ties": 2
+   },
+   "jisshitsu_kosai": {
+    "rank": 32,
+    "n": 124,
+    "ties": 2
+   },
+   "shorai_futan": {
+    "rank": 1,
+    "n": 124,
+    "ties": 48
+   },
+   "zaicho_ratio": {
+    "rank": 19,
+    "n": 124,
+    "ties": 1
+   }
+  },
+  "R6": {
+   "zaiseiryoku": {
+    "rank": 6,
+    "n": 124,
+    "ties": 1
+   },
+   "keijo": {
+    "rank": 82,
+    "n": 124,
+    "ties": 3
+   },
+   "jisshitsu_kosai": {
+    "rank": 35,
+    "n": 124,
+    "ties": 1
+   },
+   "shorai_futan": {
+    "rank": 1,
+    "n": 124,
+    "ties": 50
+   },
+   "zaicho_ratio": {
+    "rank": 14,
+    "n": 124,
+    "ties": 1
+   }
   }
  },
  "profile": {
