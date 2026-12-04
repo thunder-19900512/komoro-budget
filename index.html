@@ -253,6 +253,9 @@ body { margin: 0; min-height: 100vh; background: var(--mirai-bg-dashboard); colo
   .km-cmp .km-table th, .km-cmp .km-table td { padding: 6px 8px; font-size: 12px; }
   .km-cmp .km-table td:first-child, .km-cmp .km-table th:first-child { white-space: normal; min-width: 7em; max-width: 8.5em; line-height: 1.5; }
 }
+.km-fold { margin-top: 4px; font-size: 12px; color: var(--mirai-text-muted); font-weight: 500; }
+.km-fold summary { cursor: pointer; display: inline-block; padding: 2px 0; text-decoration: underline dotted; }
+.km-fold .km-pnote, .km-fold .km-gikai { margin-top: 4px; }
 .km-gikai { display: block; margin-top: 4px; font-size: 12px; line-height: 1.7; color: var(--mirai-text-muted); font-weight: 500; max-width: 34em; }
 .km-gikai a { color: inherit; text-decoration: underline; }
 #hojo .km-sub { display: none; }
@@ -384,7 +387,7 @@ body { margin: 0; min-height: 100vh; background: var(--mirai-bg-dashboard); colo
       <p class="km-note">予算書の説明欄で「◎」の付いた事業（人件費のまとまりを含む）です。すべて足すと一般会計の総額と一致します。金額の大きい順。</p>
       <p class="km-note">「R7当初」は令和7年度の当初予算、「R7決算」は令和7年度に実際に使った額（令和7年度成果説明書の事業費）、「当初比」はR7決算をR7当初で割ったものです。同じ名前の事業が見つからないものは「—」です。</p>
       <p class="km-note">当初比は「執行率」ではありません。当初予算と決算の差には、次の3つが混ざっています。①年度の途中の<b>減額補正</b>（国の補助が想定より少ない、申し込みが少ないなどで、予算そのものを減らす）、②翌年度への<b>繰り越し</b>（工事や手続きが年度内に終わらず、予算を次の年度に回して使う）、③本当に使わなかった<b>不用額</b>。執行率は、補正と繰り越しを反映した「予算現額」で割るのが本来ですが、事業ごとの予算現額は公開資料に出ていないため、ここでは当初予算で割っています。理由がわかった事業には、事業名の下に注記を付けました。</p>
-      <p class="km-note">事業名の下の「議会で◯件」は、小諸市議会の会議録で事業名（（ ）と末尾の「事業」を外した語）が出てきた件数（令和5年以降）と、いちばん新しい発言です。語の単位で数えるため、同じ語の別の話題も入ります。目安として見てください。</p>
+      <p class="km-note">事業名の下の「議会で◯件」（押すと開きます）は、小諸市議会の会議録で事業名（（ ）と末尾の「事業」を外した語）が出てきた件数（令和5年以降）と、いちばん新しい発言です。語の単位で数えるため、同じ語の別の話題も入ります。目安として見てください。</p>
       <div class="km-ptools">
         <input type="search" class="km-q" placeholder="事業名で探す（例：学校、保育、除雪）" aria-label="事業名で探す">
         <select class="dash-select km-kansel" data-draw="kansel" data-source="exp_kan" aria-label="款で絞り込む"></select>
@@ -912,17 +915,24 @@ dash.draw('ptable', (tb) => {
     const nm = td(p.name);
     const note = PNOTES[p.name];
     if (note) {
+      const dt = km.mk('details', 'km-fold');
+      const head = note.find((x) => x.b);
+      dt.append(km.mk('summary', null, head ? head.b.replace(/：$/, '') : '注記'));
       const s = km.mk('span', 'km-pnote');
-      note.forEach((x) => { if (typeof x === 'string') s.append(x); else if (x.b) s.append(km.mk('b', null, x.b)); else { const a = km.mk('a', null, x.t); a.href = x.u; a.target = '_blank'; a.rel = 'noopener'; s.append(a); } });
-      nm.append(s);
+      dt.append(s);
+      note.forEach((x) => { if (typeof x === 'string') s.append(x); else if (x.b) return; else { const a = km.mk('a', null, x.t); a.href = x.u; a.target = '_blank'; a.rel = 'noopener'; s.append(a); } });
+      nm.append(dt);
     }
     const g = (window.KM_GIKAI || {})[p.id];
     if (g) {
+      const dt = km.mk('details', 'km-fold');
+      dt.append(km.mk('summary', null, `議会で${g.n}件`));
       const s = km.mk('span', 'km-gikai');
-      s.append(`議会で「${g.q}」${g.n}件（R5〜）`);
+      dt.append(s);
+      s.append(`会議録で「${g.q}」が出てきた件数（R5〜）。`);
       const z = (t) => t.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
-      g.hits.slice(0, window.innerWidth < 640 ? 1 : 2).forEach((h, i) => {
-        s.append(i ? '・' : ' 最近：');
+      g.hits.slice(0, 3).forEach((h, i) => {
+        s.append(i ? '・' : '最近：');
         const d = z(h.when).match(/令和(\d+)年.*?(\d+)月(\d+)日/);
         const m = h.who.match(/^(.+?)（(.+?)）$/);
         const who = m ? (/番$/.test(m[1]) ? m[2].replace(/君$/, '').replace(/議員$/, '') + '議員' : m[1]) : h.who;
@@ -931,7 +941,7 @@ dash.draw('ptable', (tb) => {
         a.target = '_blank'; a.rel = 'noopener';
         s.append(a);
       });
-      nm.append(s);
+      nm.append(dt);
     }
     td(p.kan); td(p.kou, 'hide-narrow');
     const a = td(Number(p.amount).toLocaleString('ja-JP'), 'num');
