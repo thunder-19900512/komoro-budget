@@ -131,13 +131,22 @@ def main():
     selected = [c for c in group if c not in excluded]
 
     targets = {KOMORO: '小諸市', **KINRIN, **RUIJI}
+    # 長野県の19市（団体コード 202xxx）。名前は令和6年度の概況の表から取る
+    global NAGANO
+    NAGANO = {}
+    for ws in openpyxl.load_workbook(fetch(KESSAN['R6'][1][0]), read_only=True, data_only=True):
+        for r in ws.iter_rows(values_only=True):
+            if r and len(r) > 15 and r[14] and re.fullmatch(r'202\d{3}', str(r[14])) and r[15]:
+                NAGANO[str(r[14])] = str(r[15]).strip()
+    if len(NAGANO) != 19:
+        raise SystemExit(f'長野県の市が19にならない: {len(NAGANO)}')
     years = list(KESSAN)
     series, median, rank = {c: {} for c in targets}, {}, {}
     profile = {}
     for y, (_, city, town) in KESSAN.items():
         tables = [{**load_table(a), **load_table(b)} for a, b in zip(city, town)]
         per = {}
-        for c in set(selected) | set(targets):
+        for c in set(selected) | set(targets) | set(NAGANO):
             if c in tables[0]:
                 per[c] = indicators([tb.get(c, {}) for tb in tables])
         for c in targets:
@@ -151,6 +160,7 @@ def main():
             rank[y][k] = {'rank': 1 + sum(1 for v in vals if (v - me) * sign < 0), 'n': len(vals),
                           'ties': sum(1 for v in vals if v == me)}
         if y == 'R6':
+            ken = {c: {'name': NAGANO[c], **{k: v for k, v in per[c].items() if k not in RAW}} for c in sorted(NAGANO) if c in per}
             for c in targets:
                 g = tables[0][c]
                 profile[c] = {
@@ -183,6 +193,7 @@ def main():
         'median': median,
         'rank': rank,
         'profile': profile,
+        'ken': ken,
     }
     (ROOT / 'data' / 'compare.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
 
