@@ -1573,6 +1573,7 @@ function result(box, kan) {
   else if (r.noWari) sub += 'この条件では、所得割はかからず、均等割だけの見込みです。';
   sub += ' 県民税と森林環境税（国の税）は、別にかかります（この計算には入れていません）。';
   box.append(km.mk('p', 'sub', sub));
+  try { localStorage.setItem('km-zei', String(r.total)); } catch (e) {}
   if (r.total > 0) {
     box.append(km.mk('h3', null, 'そのうち…'));
     const ippanTotal = kan.reduce((a, k) => a + k.ippan, 0);
@@ -1591,6 +1592,7 @@ function result(box, kan) {
     });
     box.append(ul);
     box.append(km.mk('p', 'km-zrest', `ほか ${rest.map((x) => x.n.replace('費', '')).join('・')}・労働・予備費など ${yen(Math.max(0, restAmt))}円`));
+    const lk = km.mk('p', 'km-note'); const a = km.mk('a', null, 'この税金の使い道を組み替えてみる（試作）'); a.href = 'sim.html'; lk.append(a); box.append(lk);
   }
   const det = km.mk('details', 'km-zsteps');
   det.append(km.mk('summary', null, '計算の内訳を見る'));

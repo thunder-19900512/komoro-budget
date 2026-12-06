@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>予算を組んでみる｜まるっと予算ナビ@小諸（試作）</title>
+<meta name="description" content="小諸市の令和8年度当初予算を款ごとに増やしたり減らしたりして、市の貯金（財政調整基金）がどうなるかを試せる試作ページ（非公式）。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --p: #2aa693; --pa: #0f8472; --card: #fff; --text: #1f2937; --muted: #6b7280; --border: #d2d2d2;
+  --surface: #f7f4ee; --danger: #dc2626; --bg: linear-gradient(135deg, #e2f6f3 0%, #eef6e2 100%);
+  --font: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 16px 16px 48px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 4px 16px; }
+.brand { font-weight: 700; font-size: 16px; color: var(--text); text-decoration: none; }
+.badge { font-size: 12px; font-weight: 700; background: #f4ff5f; border-radius: 999px; padding: 2px 10px; margin-left: 6px; }
+.back { font-size: 13px; color: var(--pa); }
+.card { background: var(--card); border-radius: 24px; padding: 24px 18px; margin-bottom: 16px; }
+@media (min-width: 640px) { .card { padding: 32px; } }
+h1 { font-size: 22px; line-height: 1.5; margin: 0 0 8px; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+p { line-height: 1.8; margin: 0 0 10px; font-size: 14px; }
+.note { font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+.disc { font-size: 12.5px; line-height: 1.8; background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-top: 12px; }
+
+/* 結果（画面上部に固定） */
+.result { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.97); border-radius: 0 0 20px 20px; padding: 12px 16px; margin: 0 -4px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.st .k { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.st .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.st .s { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.st .v.bad { color: var(--danger); } .st .v.ok { color: var(--pa); }
+.meter { position: relative; height: 8px; background: #eee; border-radius: 4px; margin-top: 10px; overflow: hidden; }
+.meter .f { position: absolute; left: 0; top: 0; bottom: 0; background: var(--p); }
+.meter .goal { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--text); }
+.mlabel { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+.reset { font: inherit; font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+@media (max-width: 30rem) { .st .v { font-size: 18px; } }
+
+/* 款の行 */
+.row { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 14px 0; border-bottom: 1px solid #eee; }
+.row:last-child { border-bottom: 0; }
+.row .h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.row .n { font-weight: 700; font-size: 15px; }
+.row .amt { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.row .amt b { color: var(--text); }
+.row .ctl { display: flex; align-items: center; gap: 10px; }
+.row input[type=range] { flex: 1; accent-color: var(--pa); height: 28px; }
+.row .pct { width: 4.2em; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; }
+.row .pct.up { color: var(--danger); } .row .pct.down { color: var(--pa); }
+.row .eff { font-size: 12.5px; color: var(--muted); line-height: 1.7; font-variant-numeric: tabular-nums; }
+.row .mix { display: flex; height: 6px; border-radius: 3px; overflow: hidden; max-width: 320px; }
+.row .mix span { display: block; height: 100%; }
+.row.locked { opacity: .55; }
+.row.locked .why { font-size: 12.5px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin: 4px 0 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.row .mix span.hard { background: #c9ccd3; }
+.row .mix span.mv { background: var(--p); }
+.task { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 8px 0 4px; }
+.task button { font: inherit; font-size: 13px; text-align: left; line-height: 1.6; border: 1px solid var(--border); background: #fff; border-radius: 14px; padding: 10px 12px; cursor: pointer; color: var(--text); }
+.task button[aria-pressed=true] { border-color: var(--pa); background: #e2f6f3; }
+.task button b { display: block; font-size: 13.5px; }
+.goalline { font-size: 12.5px; margin-top: 8px; line-height: 1.6; }
+.goalline .ok { color: var(--pa); font-weight: 700; } .goalline .ng { color: var(--danger); font-weight: 700; }
+.share { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.share button { font: inherit; font-size: 12.5px; font-weight: 700; border: 0; background: var(--pa); color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.zei { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.zei input { font: inherit; width: 8em; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; text-align: right; }
+table.zt { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; margin-top: 10px; }
+table.zt td { padding: 6px 4px; border-bottom: 1px solid #eee; }
+table.zt td.r { text-align: right; white-space: nowrap; }
+table.zt tr.ch td { font-weight: 700; }
+details.tch summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+details.tch ol { font-size: 13.5px; line-height: 1.9; padding-left: 1.4em; }
+ul.src { padding-left: 1.2em; margin: 6px 0 0; font-size: 12.5px; line-height: 1.8; color: var(--muted); }
+a { color: var(--pa); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./">まるっと予算ナビ@小諸<span class="badge">試作</span></a>
+    <a class="back" href="./">← 予算ナビに戻る</a>
+  </div>
+
+  <div class="card">
+    <h1>予算を組んでみる</h1>
+    <p>小諸市の令和8年度当初予算（237億円）を、款（目的別の大きな区分）ごとに増やしたり減らしたりしてみるページです。足りない分は、市の貯金（財政調整基金）を取り崩して埋める、という前提で計算します。</p>
+    <p class="note">各款のうち、職員の人件費、法律で決まっている給付（扶助費）、借金の返済、特別会計や広域連合などへの決まった負担は「動かしにくい経費」として固定し、残りの部分だけをスライダーで動かします。国や県の補助金がついている事業を減らすと、補助金もいっしょに減るため、浮く市のお金は予算の減り方より小さくなります。</p>
+    <div class="disc"><b>試作・非公式です。</b>「動かしにくい経費」は予算書の節（給料・扶助費など）で機械的に分けたもので、実際にはこれ以外にも、契約や施設の維持で簡単には減らせない経費が多くあります。結果は大きさの目安で、予測ではありません。</div>
+  </div>
+
+  <div class="result" aria-live="polite">
+    <div class="stats">
+      <div class="st"><div class="k">財政調整基金の取り崩し</div><div class="v" id="r-tori">—</div><div class="s" id="r-tori-s">—</div></div>
+      <div class="st"><div class="k">令和8年度末の残高（見込み）</div><div class="v" id="r-zan">—</div><div class="s" id="r-zan-s">—</div></div>
+      <div class="st"><div class="k">市の持ち出しの増減</div><div class="v" id="r-yrs">—</div><div class="s" id="r-tot">—</div></div>
+    </div>
+    <div class="meter" aria-hidden="true"><div class="f" id="r-meter"></div><div class="goal" id="r-goal"></div></div>
+    <div class="mlabel"><span>0</span><span>市の目標 20億円</span><span id="r-max">—</span></div>
+    <div class="goalline" id="r-goal-line" hidden></div>
+  </div>
+
+  <div class="card">
+    <h2>お題</h2>
+    <p class="note">お題を選ぶと、上の結果に「できたかどうか」が出ます。正解はひとつではありません。何を守って、何を削ったか、が大事です。</p>
+    <div class="task" id="tasks"></div>
+  </div>
+
+  <div class="card">
+    <div class="top" style="padding:0 0 6px">
+      <h2 style="margin:0">款ごとに動かす</h2>
+      <button class="reset" type="button" id="reset">もとの予算に戻す</button>
+    </div>
+    <p class="note">スライダーは「動かせる部分」を−30％〜＋30％。帯の灰色が動かしにくい経費、緑が動かせる部分です。</p>
+    <div id="rows">読み込み中…</div>
+    <div class="share"><button type="button" id="share">この案のリンクをコピー</button><span class="note" id="share-msg"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>わたしの市民税は、どこに？</h2>
+    <p class="note">予算ナビの「わたしの税金」で計算した市民税が、組み替える前と後で、どの款にどれだけ回るかの目安です。</p>
+    <div class="zei"><label for="zei">市民税（年額）</label><input id="zei" type="number" inputmode="numeric" min="0" step="100"><span>円</span><a href="./#zeikin">計算する</a></div>
+    <div id="zt"></div>
+  </div>
+
+  <div class="card">
+    <details class="tch">
+      <summary>授業や学習会で使うときは</summary>
+      <ol>
+        <li>まず「もとの予算」を見て、どの款が大きいか、灰色（動かしにくい経費）がどれだけあるかを確かめる。</li>
+        <li>お題をひとつ選んで、ひとりで（または班で）組んでみる。できたら「この案のリンクをコピー」で共有する。</li>
+        <li>友だちの案を開いて、自分の案とくらべる。何を増やして、何を減らしたか。その理由は。</li>
+        <li>減らした款で、困る人はだれか。市の予算書の事業一覧（<a href="./#jigyo">事業一覧タブ</a>）で、中身を確かめる。</li>
+      </ol>
+      <p class="note">このページは、案の良し悪しを点数にしません。リンクには案の数字だけが入り、名前などは送られません（サーバーに保存もしません）。</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>計算のしかた</h2>
+    <ul class="src">
+      <li>動かしにくい経費：令和8年度当初予算書の説明欄にある節の額のうち、報酬・給料・職員手当等・共済費（人件費）、扶助費、償還金利子及割引料（借金の返済）、繰出金を、款ごとに足したもの。あわせて、一部事務組合・広域連合への負担金と、企業会計・特別会計への繰出金の事業は、全額を動かしにくい経費としています。</li>
+      <li>動かせる部分を ◯％ 増減させると、その款の財源（市の持ち出し・国県の補助金・市債・その他）が、款全体と同じ割合で増減する、と仮定しています。実際には、動かせる部分のほうが市の持ち出しの割合が高い事業も、低い事業もあります。</li>
+      <li>当初予算の取り崩し：14億2,900万円（令和8年度当初予算書 繰入金の内訳）。</li>
+      <li>令和8年度末の残高（見込み）＝令和7年度末の残高 44.8億円（令和7年度成果説明書）＋令和7年度決算の余りの積み立て 5.7億円（令和8年9月定例会 初日 総務部長の説明）−取り崩し。利子や年度途中の積み立ては入れていません。</li>
+      <li>当初予算の取り崩しは、実際には小さくなることが多い（令和7年度は当初13億8,800万円の予定に対し、実際は5億円）ため、このページの残高は低めに出ます。</li>
+      <li>「市の目標 20億円」は、市の第12次基本計画の目標値「財政調整基金残高20億円以上」です。</li>
+      <li>公債費・諸支出金は全額が動かしにくい経費、災害復旧費・予備費は額が小さいため固定しています。</li>
+      <li>「わたしの市民税は、どこに？」は、市民税を款ごとの市の持ち出し（一般財源）の割合で分けた目安です（「わたしの税金」タブと同じ考え方）。</li>
+      <li>税率の変更、新しい借金、使用料の値上げは、このページでは扱っていません。</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(async () => {
+  const BASE_TORI = 1429000;               // 千円：R8当初 財政調整基金繰入金
+  const START = 4480000 + 570000;          // 千円：R7末 44.8億 ＋ R7決算剰余金の積立 5.7億
+  const GOAL = 2000000;                    // 千円：第12次基本計画の目標
+  const RANGE = 30;
+  const FIX = {'災害復旧費': '額が小さいため固定', '予備費': '額が小さいため固定'};
+  const HARD = [['jinken', '人件費'], ['fujo', '扶助費'], ['kousai', '借金の返済'], ['kuridashi', '特別会計への繰出'], ['futan', '広域連合・他会計への負担']];
+  const oku = (v) => (v / 100000).toFixed(1) + '億円';
+  const man = (v) => { const a = Math.abs(v); return a >= 100000 ? (v / 100000).toFixed(1) + '億円' : Math.round(v / 10).toLocaleString('ja-JP') + '万円'; };
+  const sg = (v) => (v > 0 ? '+' : v < 0 ? '−' : '±') + man(Math.abs(v));
+  const yen = (v) => Math.round(v).toLocaleString('ja-JP');
+
+  let kan, ss;
+  try {
+    [kan, ss] = await Promise.all(['data/exp_kan.json', 'data/sim_seishitsu.json'].map(async (u) => (await fetch(u)).json()));
+  } catch (e) { document.getElementById('rows').textContent = 'データを読み込めませんでした。'; return; }
+  kan = kan.filter((k) => k.amount > 0);
+  kan.forEach((k) => {
+    const s = ss[k.kan];
+    const hardR = s && s.total ? HARD.reduce((a, [g]) => a + (s[g] || 0), 0) / s.total : 0;
+    k.hard = Math.round(k.amount * hardR);
+    k.mv = k.amount - k.hard;
+    k.parts = s && s.total ? HARD.map(([g, l]) => [l, Math.round(k.amount * (s[g] || 0) / s.total)]).filter(([, v]) => v > 0) : [];
+    k.lock = FIX[k.kan] || (k.mv < k.amount * 0.01 ? '全額が動かしにくい経費です（' + k.parts.map(([l]) => l).join('・') + '）' : '');
+  });
+
+  // お題
+  const TASKS = [
+    {id: 'free', t: '自由に組む', d: 'お題なし。思うように組み替えてみる。', check: () => null},
+    {id: 'zero', t: '貯金に頼らない', d: '財政調整基金を取り崩さずに予算を組む。', check: (r) => [r.tori <= 0, r.tori <= 0 ? '取り崩しなしで組めました' : 'あと ' + oku(r.tori) + ' 足りません']},
+    {id: 'edu', t: '教育を厚く', d: '教育費を＋10％以上にして、取り崩しは当初予算（14.3億円）より増やさない。', check: (r) => { const e = r.st['教育費'] >= 10, t = r.tori <= BASE_TORI; return [e && t, !e ? '教育費をあと ' + (10 - r.st['教育費']) + '％増やす' : t ? '教育費を増やし、取り崩しも増やさずに組めました' : '取り崩しが当初より ' + oku(r.tori - BASE_TORI) + ' 多い']; }},
+    {id: 'half', t: '取り崩しを半分に', d: '取り崩しを7.1億円以下に。ただし、どの款も−15％までしか減らさない。', check: (r) => { const over = Object.keys(r.st).filter((k) => r.st[k] < -15); const t = r.tori <= BASE_TORI / 2; return [t && !over.length, over.length ? over.join('・') + 'を減らしすぎ（−15％まで）' : t ? '半分以下にできました' : 'あと ' + oku(r.tori - BASE_TORI / 2) + ' 減らす']; }},
+  ];
+  const st = Object.fromEntries(kan.map((k) => [k.kan, 0]));
+  let task = 'free';
+  const fromHash = () => {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (!h.has('p') && !h.has('o')) return false;
+    if (TASKS.some((t) => t.id === h.get('o'))) task = h.get('o');
+    (h.get('p') || '').split(',').forEach((x) => { const [n, v] = x.split(':'); if (n in st && !FIX[n]) st[n] = Math.max(-RANGE, Math.min(RANGE, parseInt(v, 10) || 0)); });
+    return true;
+  };
+  if (!fromHash()) {
+    try { const s = JSON.parse(sessionStorage.getItem('km-sim2') || '{}'); for (const k in s.st || {}) if (k in st) st[k] = s.st[k]; if (s.task) task = s.task; } catch (e) {}
+  }
+
+  const tbox = document.getElementById('tasks');
+  const tbtn = {};
+  TASKS.forEach((t) => {
+    const b = document.createElement('button'); b.type = 'button';
+    const bt = document.createElement('b'); bt.textContent = t.t; b.append(bt, t.d);
+    b.addEventListener('click', () => { task = t.id; update(); });
+    tbtn[t.id] = b; tbox.append(b);
+  });
+
+  const box = document.getElementById('rows');
+  box.textContent = '';
+  const refs = {};
+  kan.slice().sort((a, b) => b.amount - a.amount).forEach((k) => {
+    const row = document.createElement('div');
+    row.className = 'row' + (k.lock ? ' locked' : '');
+    const h = document.createElement('div'); h.className = 'h';
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = k.kan;
+    const amt = document.createElement('span'); amt.className = 'amt';
+    h.append(n, amt); row.append(h);
+    const mix = document.createElement('div'); mix.className = 'mix';
+    const hs = document.createElement('span'); hs.className = 'hard'; hs.style.width = (k.hard / k.amount * 100) + '%';
+    const ms = document.createElement('span'); ms.className = 'mv'; ms.style.width = (k.mv / k.amount * 100) + '%';
+    mix.append(hs, ms); row.append(mix);
+    if (k.lock) {
+      const w = document.createElement('div'); w.className = 'why'; w.textContent = '動かせません：' + k.lock;
+      row.append(w);
+      amt.innerHTML = '<b>' + man(k.amount) + '</b>';
+    } else {
+      const ctl = document.createElement('div'); ctl.className = 'ctl';
+      const r = document.createElement('input'); r.type = 'range'; r.min = -RANGE; r.max = RANGE; r.step = 1;
+      r.setAttribute('aria-label', k.kan + 'の動かせる部分の増減（％）');
+      const pct = document.createElement('span'); pct.className = 'pct';
+      ctl.append(r, pct); row.append(ctl);
+      const eff = document.createElement('div'); eff.className = 'eff'; row.append(eff);
+      r.addEventListener('input', () => { st[k.kan] = +r.value; update(); });
+      refs[k.kan] = {r, pct, eff, amt};
+    }
+    box.append(row);
+  });
+
+  const zin = document.getElementById('zei');
+  try { const z = localStorage.getItem('km-zei'); if (z) zin.value = z; } catch (e) {}
+  zin.addEventListener('input', () => update());
+
+  function zeiTable(after) {
+    const el = document.getElementById('zt');
+    el.textContent = '';
+    const tax = Number(zin.value);
+    if (!(tax > 0)) { const p = document.createElement('p'); p.className = 'note'; p.textContent = '市民税の年額を入れると表示します。'; el.append(p); return; }
+    const sum0 = kan.reduce((a, k) => a + k.ippan, 0), sum1 = kan.reduce((a, k) => a + after[k.kan], 0);
+    const t = document.createElement('table'); t.className = 'zt';
+    const hd = document.createElement('tr'); ['款', '組み替え前', '後'].forEach((x, i) => { const td = document.createElement('td'); td.textContent = x; if (i) td.className = 'r'; hd.append(td); }); t.append(hd);
+    kan.filter((k) => tax * k.ippan / sum0 >= 50).sort((a, b) => b.ippan - a.ippan).forEach((k) => {
+      const b0 = tax * k.ippan / sum0, b1 = tax * after[k.kan] / sum1;
+      const tr = document.createElement('tr'); if (Math.abs(b1 - b0) >= 50) tr.className = 'ch';
+      [k.kan, yen(Math.round(b0 / 100) * 100) + '円', yen(Math.round(b1 / 100) * 100) + '円'].forEach((x, i) => { const td = document.createElement('td'); td.textContent = x; if (i) td.className = 'r'; tr.append(td); });
+      t.append(tr);
+    });
+    el.append(t);
+    const p = document.createElement('p'); p.className = 'note'; p.style.marginTop = '8px';
+    p.textContent = '百円単位の目安（50円未満の款は省略）。太字は50円以上変わった款。市民税の額そのものは変わりません（回る先の割合が変わるだけ）。';
+    el.append(p);
+  }
+
+  function update() {
+    let dIppan = 0, dTotal = 0;
+    const after = {};
+    kan.forEach((k) => {
+      after[k.kan] = k.ippan;
+      const ref = refs[k.kan];
+      if (!ref) return;
+      const x = st[k.kan] / 100;
+      const dt = Math.round(k.mv * x), di = Math.round(dt * k.ippan / k.amount);
+      dTotal += dt; dIppan += di; after[k.kan] = k.ippan + di;
+      ref.r.value = st[k.kan];
+      ref.pct.textContent = (x > 0 ? '+' : '') + st[k.kan] + '%';
+      ref.pct.className = 'pct' + (x > 0 ? ' up' : x < 0 ? ' down' : '');
+      ref.amt.innerHTML = x ? `${man(k.amount)} → <b>${man(k.amount + dt)}</b>` : `<b>${man(k.amount)}</b>`;
+      ref.eff.textContent = x
+        ? `予算 ${sg(dt)}／うち市の持ち出し ${sg(di)}（残り ${sg(dt - di)} は補助金・借金などの増減）`
+        : `動かせる部分 ${man(k.mv)}（${Math.round(k.mv / k.amount * 100)}％）` + (k.parts.length ? '。動かしにくい経費：' + k.parts.map(([l, v]) => l + ' ' + man(v)).join('、') : '');
+    });
+    const tori = BASE_TORI + dIppan;
+    const zan = START - tori;
+    document.getElementById('r-tori').textContent = tori >= 0 ? oku(tori) : '積み立て ' + oku(-tori);
+    document.getElementById('r-tori-s').textContent = '当初予算 ' + oku(BASE_TORI) + (dIppan ? `（${sg(dIppan)}）` : '');
+    const zEl = document.getElementById('r-zan');
+    zEl.textContent = oku(zan);
+    zEl.className = 'v ' + (zan < GOAL ? 'bad' : 'ok');
+    document.getElementById('r-zan-s').textContent = zan < GOAL ? '市の目標（20億円以上）を下回る' : '市の目標（20億円以上）を満たす';
+    document.getElementById('r-yrs').textContent = dIppan ? sg(dIppan) : '±0';
+    document.getElementById('r-tot').textContent = '予算全体 ' + (dTotal ? sg(dTotal) : '±0');
+    const max = START + 2000000;
+    document.getElementById('r-meter').style.width = Math.max(0, Math.min(100, zan / max * 100)) + '%';
+    document.getElementById('r-goal').style.left = (GOAL / max * 100) + '%';
+    document.getElementById('r-max').textContent = oku(max);
+    const T = TASKS.find((t) => t.id === task) || TASKS[0];
+    Object.entries(tbtn).forEach(([id, b]) => b.setAttribute('aria-pressed', String(id === task)));
+    const res = T.check({st, tori});
+    const gl = document.getElementById('r-goal-line');
+    gl.hidden = !res; gl.textContent = '';
+    if (res) {
+      const b = document.createElement('span'); b.className = res[0] ? 'ok' : 'ng'; b.textContent = (res[0] ? '◯ ' : '… ') + T.t + '：';
+      gl.append(b, res[1]);
+    }
+    zeiTable(after);
+    try { sessionStorage.setItem('km-sim2', JSON.stringify({st, task})); } catch (e) {}
+  }
+  document.getElementById('reset').addEventListener('click', () => { for (const k in st) st[k] = 0; history.replaceState(null, '', location.pathname); update(); });
+  document.getElementById('share').addEventListener('click', async () => {
+    const p = Object.entries(st).filter(([, v]) => v).map(([k, v]) => k + ':' + v).join(',');
+    const url = location.origin + location.pathname + '#' + new URLSearchParams({o: task, p}).toString();
+    history.replaceState(null, '', url);
+    const msg = document.getElementById('share-msg');
+    try { await navigator.clipboard.writeText(url); msg.textContent = 'コピーしました。'; } catch (e) { msg.textContent = 'アドレス欄のURLをコピーしてください。'; }
+  });
+  window.addEventListener('hashchange', () => { for (const k in st) st[k] = 0; fromHash(); update(); });
+  update();
+})();
+</script>
+</body>
+</html>
