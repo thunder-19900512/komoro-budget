@@ -1,0 +1,106 @@
+{
+ "衛生費": {
+  "total": 3773752,
+  "jinken": 213625,
+  "fujo": 3661,
+  "kousai": 875,
+  "kuridashi": 0,
+  "futan": 485885
+ },
+ "教育費": {
+  "total": 3905284,
+  "jinken": 784598,
+  "fujo": 49393,
+  "kousai": 0,
+  "kuridashi": 0,
+  "futan": 0
+ },
+ "公債費": {
+  "total": 1824819,
+  "jinken": 0,
+  "fujo": 0,
+  "kousai": 1824819,
+  "kuridashi": 0,
+  "futan": 0
+ },
+ "民生費": {
+  "total": 7211828,
+  "jinken": 1017727,
+  "fujo": 2857102,
+  "kousai": 0,
+  "kuridashi": 0,
+  "futan": 1680620
+ },
+ "総務費": {
+  "total": 2330452,
+  "jinken": 1051642,
+  "fujo": 0,
+  "kousai": 20700,
+  "kuridashi": 1500,
+  "futan": 214
+ },
+ "商工費": {
+  "total": 1062412,
+  "jinken": 94080,
+  "fujo": 0,
+  "kousai": 0,
+  "kuridashi": 0,
+  "futan": 143739
+ },
+ "消防費": {
+  "total": 525288,
+  "jinken": 36158,
+  "fujo": 0,
+  "kousai": 0,
+  "kuridashi": 0,
+  "futan": 434703
+ },
+ "土木費": {
+  "total": 2286012,
+  "jinken": 246192,
+  "fujo": 0,
+  "kousai": 1230,
+  "kuridashi": 0,
+  "futan": 492732
+ },
+ "農林水産業費": {
+  "total": 454367,
+  "jinken": 157978,
+  "fujo": 0,
+  "kousai": 0,
+  "kuridashi": 0,
+  "futan": 0
+ },
+ "議会費": {
+  "total": 186251,
+  "jinken": 166231,
+  "fujo": 0,
+  "kousai": 0,
+  "kuridashi": 0,
+  "futan": 0
+ },
+ "労働費": {
+  "total": 71842,
+  "jinken": 19,
+  "fujo": 0,
+  "kousai": 0,
+  "kuridashi": 0,
+  "futan": 0
+ },
+ "諸支出金": {
+  "total": 20932,
+  "jinken": 0,
+  "fujo": 0,
+  "kousai": 0,
+  "kuridashi": 0,
+  "futan": 20932
+ },
+ "災害復旧費": {
+  "total": 100,
+  "jinken": 0,
+  "fujo": 0,
+  "kousai": 0,
+  "kuridashi": 0,
+  "futan": 0
+ }
+}
