@@ -31,7 +31,7 @@
 
 収入から財源区分への流れの一部は推計です（ページの「説明と出典」タブに方法を記載）。
 
-比較データを作り直すときは `python3 tools/build_compare.py`（openpyxl が必要。総務省のxlsxは `tools/.cache/` に保存されます）。データを変えたら、最後に `python3 tools/check.py` で検算します（合わない項目があると止まります）。
+比較データを作り直すときは `python3 tools/build_compare.py`（openpyxl が必要。総務省のxlsxは `tools/.cache/` に保存されます）。「似た市と比べる」の費目別の差と市の分析コメントは `python3 tools/build_himoku.py` で作り直します。コメントは財政状況資料集を読んで手で要約したものなので、年度を変えるときは要約も書き直してください。データを変えたら、最後に `python3 tools/check.py` で検算します（合わない項目があると止まります）。
 
 ## デザイン
 
