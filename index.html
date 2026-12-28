@@ -288,7 +288,6 @@ body { margin: 0; min-height: 100vh; background: var(--mirai-bg-dashboard); colo
 .km-why ol { margin: 8px 0 0; padding-left: 1.4em; }
 .km-why li { margin-bottom: 4px; }
 </style>
-<script src="vendor/d3.min.js"></script>
 <script>
 /* Claude ダッシュボードの dash API を、静的サイト用に置き換える小さなシム */
 (function () {
@@ -697,6 +696,28 @@ dash.calc('c_diff', {
 <script>{
 
 const km = window.km;
+/* 合計・最大（数にならない値は0として扱う。最大は0以上の値に使う） */
+const sum = (rows, f) => rows.reduce((t, r) => t + (Number(f(r)) || 0), 0);
+const max = (rows, f) => rows.reduce((m, r) => Math.max(m, Number(f(r)) || 0), 0);
+/* SVG の要素を作って parent に足す。attrs の値が null の属性は付けない。style はオブジェクトで渡す */
+const addSvg = (parent, tag, attrs = {}, text) => {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (v === null || v === undefined) return;
+    if (k === 'style') Object.entries(v).forEach(([p, x]) => e.style.setProperty(p, x));
+    else e.setAttribute(k, v);
+  });
+  if (text !== undefined) e.textContent = text;
+  parent.append(e);
+  return e;
+};
+/* 文字列を並べたときの、いちばん長い幅を測る */
+const textWidth = (svg, names, cls) => {
+  const t = addSvg(svg, 'g');
+  const m = Math.max(0, ...names.map((n) => addSvg(t, 'text', {class: cls}, n).getComputedTextLength()));
+  t.remove();
+  return m;
+};
 const one = (id, field, el) => {
   const d = dash.data(id);
   el.classList.toggle('dash-skeleton', d.status === 'loading');
@@ -720,20 +741,20 @@ dash.draw('sankey', (el) => {
   const rightTot = {};
   links.filter((l) => km.FUNDS.includes(l.source)).forEach((l) => { rightTot[l.target] = (rightTot[l.target] || 0) + l.value; });
   const right = Object.keys(rightTot).sort((a, b) => (a === 'その他の款' ? 1 : b === 'その他の款' ? -1 : rightTot[b] - rightTot[a]));
-  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '収入から財源区分、支出の款へのお金の流れ');
-  const measure = (names) => { const t = svg.append('g'); let m = 0; names.forEach((n) => { const x = t.append('text').attr('class', 'lbl').text(n); m = Math.max(m, x.node().getComputedTextLength()); }); t.remove(); return m; };
+  const svg = addSvg(el, 'svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '収入から財源区分、支出の款へのお金の流れ'});
+  const measure = (names) => textWidth(svg, names, 'lbl');
   const withAmt = (ns) => ns.map((n) => n + ' 00.0億円');
   const mL = Math.min(measure(withAmt(left)) + 10, W * 0.3), mR = Math.min(measure(withAmt(right)) + 10, W * 0.3);
   const xs = [mL, (mL + W - mR - nodeW) / 2, W - mR - nodeW];
-  const total = d3.sum(links.filter((l) => mids.includes(l.target)), (l) => l.value);
+  const total = sum(links.filter((l) => mids.includes(l.target)), (l) => l.value);
   const k = (H - pad * (Math.max(left.length, right.length) - 1) - 8) / total;
   const nodes = {};
   const place = (names, col, val) => {
-    const used = d3.sum(names, val) * k + pad * (names.length - 1);
+    const used = sum(names, val) * k + pad * (names.length - 1);
     let y = (H - used) / 2;
     names.forEach((n) => { const h = Math.max(val(n) * k, 1.5); nodes[n] = {name: n, col, x: xs[col], y, h, value: val(n), outY: y, inY: y}; y += h + pad; });
   };
-  const sumBy = (key, n) => d3.sum(links.filter((l) => l[key] === n), (l) => l.value);
+  const sumBy = (key, n) => sum(links.filter((l) => l[key] === n), (l) => l.value);
   place(left, 0, (n) => sumBy('source', n));
   place(mids, 1, (n) => sumBy('target', n));
   place(right, 2, (n) => rightTot[n]);
@@ -744,30 +765,30 @@ dash.draw('sankey', (el) => {
   const fundOf = (l) => (km.FUNDS.includes(l.target) ? l.target : l.source);
   const sel = km.sel && nodes[km.sel] ? km.sel : null;
   const on = (l) => !sel || l.source === sel || l.target === sel;
-  const tip = d3.select(el).append('div').attr('class', 'km-tip').style('display', 'none');
+  const tip = km.mk('div', 'km-tip');
+  tip.style.display = 'none';
+  el.append(tip);
   const showTip = (ev, lines) => {
-    tip.style('display', null).selectAll('div').data(lines).join('div').attr('class', (d, i) => (i === 0 ? 't' : null)).text((d) => d);
-    const [px, py] = d3.pointer(ev, el);
-    const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
-    tip.style('left', Math.min(Math.max(px + 12, 0), el.clientWidth - tw - 4) + 'px').style('top', Math.max(py - th - 8, 0) + 'px');
+    tip.style.display = '';
+    tip.replaceChildren(...lines.map((d, i) => km.mk('div', i === 0 ? 't' : null, d)));
+    const box = el.getBoundingClientRect();
+    const px = ev.clientX - box.left - el.clientLeft, py = ev.clientY - box.top - el.clientTop;
+    tip.style.left = Math.min(Math.max(px + 12, 0), el.clientWidth - tip.offsetWidth - 4) + 'px';
+    tip.style.top = Math.max(py - tip.offsetHeight - 8, 0) + 'px';
   };
-  const g = svg.append('g');
-  g.selectAll('path').data(ls).join('path').attr('class', 'link')
-    .attr('d', (l) => { const x0 = nodes[l.source].x + nodeW, x1 = nodes[l.target].x, xm = (x0 + x1) / 2, h = l.value * k;
-      return `M${x0},${l.sy}C${xm},${l.sy} ${xm},${l.ty} ${x1},${l.ty}L${x1},${l.ty + h}C${xm},${l.ty + h} ${xm},${l.sy + h} ${x0},${l.sy + h}Z`; })
-    .style('fill', (l) => km.color(fundOf(l)))
-    .attr('fill-opacity', (l) => (on(l) ? (sel ? 0.6 : 0.38) : 0.06))
-    .style('stroke', (l) => (l.basis === '予算書の数字' ? 'none' : km.color(fundOf(l))))
-    .attr('stroke-dasharray', '3 3').attr('stroke-opacity', (l) => (on(l) ? 0.9 : 0.15)).attr('stroke-width', 1)
-    .on('mousemove', (ev, l) => showTip(ev, [l.source + ' → ' + l.target, km.yen(l.value), l.basis]))
-    .on('mouseleave', () => tip.style('display', 'none'));
-  const nsel = g.selectAll('g.node').data(Object.values(nodes)).join('g').attr('class', 'node')
-    .attr('tabindex', 0).attr('role', 'button').attr('aria-label', (n) => n.name + ' ' + km.yen(n.value))
-    .on('click', (ev, n) => { km.sel = km.sel === n.name ? null : n.name; dash.draw('sankey'); dash.draw('panel'); })
-    .on('keydown', (ev, n) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); km.sel = km.sel === n.name ? null : n.name; dash.draw('sankey'); dash.draw('panel'); } });
-  nsel.append('rect').attr('x', (n) => n.x).attr('y', (n) => n.y).attr('width', nodeW).attr('height', (n) => n.h).attr('rx', 2)
-    .style('fill', (n) => (n.col === 1 ? km.color(n.name) : 'var(--color-fg-muted)'))
-    .attr('opacity', (n) => (!sel || n.name === sel || ls.some((l) => (l.source === sel && l.target === n.name) || (l.target === sel && l.source === n.name)) ? 1 : 0.3));
+  const g = addSvg(svg, 'g');
+  ls.forEach((l) => {
+    const x0 = nodes[l.source].x + nodeW, x1 = nodes[l.target].x, xm = (x0 + x1) / 2, h = l.value * k, c = km.color(fundOf(l));
+    const path = addSvg(g, 'path', {
+      class: 'link',
+      d: `M${x0},${l.sy}C${xm},${l.sy} ${xm},${l.ty} ${x1},${l.ty}L${x1},${l.ty + h}C${xm},${l.ty + h} ${xm},${l.sy + h} ${x0},${l.sy + h}Z`,
+      style: {fill: c, stroke: l.basis === '予算書の数字' ? 'none' : c},
+      'fill-opacity': on(l) ? (sel ? 0.6 : 0.38) : 0.06,
+      'stroke-dasharray': '3 3', 'stroke-opacity': on(l) ? 0.9 : 0.15, 'stroke-width': 1,
+    });
+    path.addEventListener('mousemove', (ev) => showTip(ev, [l.source + ' → ' + l.target, km.yen(l.value), l.basis]));
+    path.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
   const labelY = (col) => {
     const ns = Object.values(nodes).filter((n) => n.col === col).map((n) => ({n, y: n.y + n.h / 2, lh: n.h >= 24 ? 28 : 15}));
     ns.forEach((o) => { o.n.two = o.lh === 28; });
@@ -779,11 +800,17 @@ dash.draw('sankey', (el) => {
   };
   [0, 1, 2].forEach(labelY);
   const lx = (n) => (n.col === 0 ? n.x - 6 : n.x + nodeW + 6);
-  const lab = nsel.append('text').attr('class', (n) => 'lbl' + (n.col === 1 ? ' mid' : ''))
-    .attr('x', lx).attr('text-anchor', (n) => (n.col === 0 ? 'end' : 'start'))
-    .attr('y', (n) => (n.two ? n.ly - 3 : n.ly + 4));
-  lab.append('tspan').text((n) => n.name);
-  lab.append('tspan').attr('class', 'amt').attr('x', (n) => (n.two ? lx(n) : null)).attr('dx', (n) => (n.two ? null : 5)).attr('dy', (n) => (n.two ? 14 : null)).text((n) => km.yen(n.value));
+  Object.values(nodes).forEach((n) => {
+    const ng = addSvg(g, 'g', {class: 'node', tabindex: 0, role: 'button', 'aria-label': n.name + ' ' + km.yen(n.value)});
+    const toggle = () => { km.sel = km.sel === n.name ? null : n.name; dash.draw('sankey'); dash.draw('panel'); };
+    ng.addEventListener('click', toggle);
+    ng.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); } });
+    const lit = !sel || n.name === sel || ls.some((l) => (l.source === sel && l.target === n.name) || (l.target === sel && l.source === n.name));
+    addSvg(ng, 'rect', {x: n.x, y: n.y, width: nodeW, height: n.h, rx: 2, opacity: lit ? 1 : 0.3, style: {fill: n.col === 1 ? km.color(n.name) : 'var(--color-fg-muted)'}});
+    const t = addSvg(ng, 'text', {class: 'lbl' + (n.col === 1 ? ' mid' : ''), x: lx(n), y: n.two ? n.ly - 3 : n.ly + 4, 'text-anchor': n.col === 0 ? 'end' : 'start'});
+    addSvg(t, 'tspan', {}, n.name);
+    addSvg(t, 'tspan', {class: 'amt', x: n.two ? lx(n) : null, dx: n.two ? null : 5, dy: n.two ? 14 : null}, km.yen(n.value));
+  });
 });
 
 dash.draw('panel', (el) => {
@@ -795,9 +822,9 @@ dash.draw('panel', (el) => {
   el.replaceChildren();
   const {mk, yen, signed} = km;
   const [exp, kou, proj, rev, rkou, kikin, flows] = ids.map((id) => ds[id].data);
-  const list = (rows, max) => {
+  const list = (rows) => {
     const ul = mk('ul', 'km-rows');
-    const top = d3.max(rows, (r) => r.v) || 1;
+    const top = max(rows, (r) => r.v) || 1;
     rows.forEach((r) => { const li = mk('li'); li.append(mk('span', 'n', r.n), mk('span', 'a', yen(r.v))); const b = mk('span', 'bar'); b.style.width = Math.max(1, r.v / top * 100) + '%'; if (r.c) b.style.background = r.c; li.append(b); ul.append(li); });
     return ul;
   };
@@ -806,7 +833,7 @@ dash.draw('panel', (el) => {
   const sel = km.sel;
   const head = (eyebrow, name, value) => { el.append(mk('div', 'eyebrow', eyebrow), mk('h2', null, name), mk('div', 'big', yen(value))); if (km.DESC[name]) el.append(mk('p', null, km.DESC[name])); };
   if (!sel) {
-    head('全体', '一般会計 当初予算', d3.sum(exp, (r) => Number(r.amount)));
+    head('全体', '一般会計 当初予算', sum(exp, (r) => Number(r.amount)));
     el.append(mk('p', 'km-note', '図の四角（収入・財源・款）を押すと、ここに内訳が出ます。'));
     el.append(mk('h3', null, '金額の大きい事業'));
     el.append(list(proj.slice().sort((a, b) => b.amount - a.amount).slice(0, 10).map((p) => ({n: p.name + '（' + p.kan + '）', v: Number(p.amount)}))));
@@ -815,11 +842,11 @@ dash.draw('panel', (el) => {
   const er = exp.filter((r) => r.group === sel);
   const rr = rev.filter((r) => r.group === sel);
   if (er.length) {
-    const a = d3.sum(er, (r) => Number(r.amount)), p = d3.sum(er, (r) => Number(r.prev));
+    const a = sum(er, (r) => Number(r.amount)), p = sum(er, (r) => Number(r.prev));
     head('支出（目的別の款）', sel, a);
     el.append(diffLine(a, p));
     el.append(mk('h3', null, 'どんなお金で払うか'));
-    const parts = [['ippan', km.G], ['kenkoku', km.K], ['chihousai', km.D], ['sonota', km.O]].map(([f, n]) => ({n, v: d3.sum(er, (r) => Number(r[f])), c: km.color(n)})).filter((x) => x.v > 0);
+    const parts = [['ippan', km.G], ['kenkoku', km.K], ['chihousai', km.D], ['sonota', km.O]].map(([f, n]) => ({n, v: sum(er, (r) => Number(r[f])), c: km.color(n)})).filter((x) => x.v > 0);
     const st = mk('div', 'km-stack');
     parts.forEach((x) => { const s = mk('span'); s.style.width = (x.v / a * 100) + '%'; s.style.background = x.c; st.append(s); });
     el.append(st, list(parts));
@@ -834,7 +861,7 @@ dash.draw('panel', (el) => {
     b.addEventListener('click', () => { km.pKan = ks.length === 1 ? ks[0] : ''; km.showTab('jigyo'); dash.setLink('jigyo'); dash.draw('kansel'); dash.draw('ptable'); dash.draw('pcount'); });
     const pp = mk('p'); pp.append(b); el.append(pp);
   } else if (rr.length) {
-    const a = d3.sum(rr, (r) => Number(r.amount)), p = d3.sum(rr, (r) => Number(r.prev));
+    const a = sum(rr, (r) => Number(r.amount)), p = sum(rr, (r) => Number(r.prev));
     head('収入（歳入）', sel, a);
     el.append(diffLine(a, p));
     if (rr.length > 1) { el.append(mk('h3', null, '内訳')); el.append(list(rr.filter((r) => Number(r.amount) > 0).map((r) => ({n: r.kan, v: Number(r.amount)})).sort((x, y) => y.v - x.v))); }
@@ -844,7 +871,7 @@ dash.draw('panel', (el) => {
     el.append(list(flows.filter((l) => l.source === sel).map((l) => ({n: l.target + (l.basis === '予算書の数字' ? '' : '（推計）'), v: Number(l.value), c: km.color(l.target)}))));
   } else {
     const ins = flows.filter((l) => l.target === sel), outs = flows.filter((l) => l.source === sel);
-    head('財源の区分', sel, d3.sum(ins, (l) => Number(l.value)));
+    head('財源の区分', sel, sum(ins, (l) => Number(l.value)));
     el.append(mk('h3', null, 'どこから来るか'));
     el.append(list(ins.map((l) => ({n: l.source + (l.basis === '予算書の数字' ? '' : '（推計）'), v: Number(l.value), c: km.color(sel)})).sort((x, y) => y.v - x.v)));
     el.append(mk('h3', null, 'どの分野に使われるか'));
@@ -859,21 +886,19 @@ const drawDiff = (side) => (el) => {
   el.replaceChildren();
   const rows = d.data.filter((r) => r.side === side && Number(r.diff_oku) !== 0).sort((a, b) => b.diff_oku - a.diff_oku);
   const W = Math.max(el.clientWidth || 0, 300), rh = 26, H = rows.length * rh + 10;
-  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-  const t = svg.append('g'); let lw = 0;
-  rows.forEach((r) => { lw = Math.max(lw, t.append('text').text(r.name).node().getComputedTextLength()); }); t.remove();
-  lw = Math.min(lw + 10, W * 0.45);
+  const svg = addSvg(el, 'svg', {width: '100%', viewBox: `0 0 ${W} ${H}`});
+  const lw = Math.min(textWidth(svg, rows.map((r) => r.name)) + 10, W * 0.45);
   const vw = 64;
-  const ext = d3.max(rows, (r) => Math.abs(r.diff_oku)) || 1;
-  const x = d3.scaleLinear([-ext, ext], [lw + vw, W - vw]);
-  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H).style('stroke', 'var(--cds-chart-axis)');
-  const g = svg.selectAll('g.r').data(rows).join('g').attr('transform', (r, i) => `translate(0,${i * rh + 5})`);
-  g.append('text').attr('x', 0).attr('y', rh / 2).attr('dy', '0.35em').text((r) => r.name);
-  g.append('rect').attr('x', (r) => Math.min(x(0), x(r.diff_oku))).attr('y', 5).attr('height', rh - 10).attr('width', (r) => Math.max(1, Math.abs(x(r.diff_oku) - x(0)))).attr('rx', 2)
-    .style('fill', (r) => (r.diff_oku >= 0 ? dash.colors[0] : 'var(--cds-chart-muted)'));
-  g.append('text').attr('class', 'muted').attr('y', rh / 2).attr('dy', '0.35em')
-    .attr('x', (r) => (r.diff_oku >= 0 ? x(r.diff_oku) + 4 : x(r.diff_oku) - 4)).attr('text-anchor', (r) => (r.diff_oku >= 0 ? 'start' : 'end'))
-    .text((r) => (r.diff_oku > 0 ? '+' : '−') + Math.abs(r.diff_oku).toFixed(1));
+  const ext = max(rows, (r) => Math.abs(r.diff_oku)) || 1;
+  const x = (v) => lw + vw + (v + ext) / (2 * ext) * (W - 2 * vw - lw);
+  addSvg(svg, 'line', {x1: x(0), x2: x(0), y1: 0, y2: H, style: {stroke: 'var(--cds-chart-axis)'}});
+  rows.forEach((r, i) => {
+    const v = Number(r.diff_oku), up = v >= 0;
+    const g = addSvg(svg, 'g', {transform: `translate(0,${i * rh + 5})`});
+    addSvg(g, 'text', {x: 0, y: rh / 2, dy: '0.35em'}, r.name);
+    addSvg(g, 'rect', {x: Math.min(x(0), x(v)), y: 5, height: rh - 10, width: Math.max(1, Math.abs(x(v) - x(0))), rx: 2, style: {fill: up ? dash.colors[0] : 'var(--cds-chart-muted)'}});
+    addSvg(g, 'text', {class: 'muted', x: up ? x(v) + 4 : x(v) - 4, y: rh / 2, dy: '0.35em', 'text-anchor': up ? 'start' : 'end'}, (up ? '+' : '−') + Math.abs(v).toFixed(1));
+  });
 };
 dash.draw('diff-exp', drawDiff('歳出'));
 dash.draw('diff-rev', drawDiff('歳入'));
@@ -889,7 +914,7 @@ dash.draw('pcount', (el) => {
   const d = dash.data('projects');
   if (d.status !== 'ok') { el.textContent = '—'; return; }
   const f = km.filtered(d.data);
-  el.textContent = f.length + '件・合計 ' + km.yen(d3.sum(f, (p) => Number(p.amount)));
+  el.textContent = f.length + '件・合計 ' + km.yen(sum(f, (p) => Number(p.amount)));
 });
 /* 当初比が大きく外れる事業のうち、理由が公開資料でわかったもの */
 const PNOTES = {
@@ -922,7 +947,7 @@ dash.draw('ptable', (tb) => {
     return (x - y) * dir;
   });
   const n = (v) => (v == null ? '—' : Number(v).toLocaleString('ja-JP'));
-  const top = d3.max(d.data, (p) => Number(p.amount)) || 1;
+  const top = max(d.data, (p) => Number(p.amount)) || 1;
   rows.forEach((p) => {
     const tr = document.createElement('tr');
     tr.dataset.key = p.id;
