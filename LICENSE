@@ -21,5 +21,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 This license covers index.html and tools/. data/ is derived from public
-documents of Komoro City (see README). vendor/d3.min.js is under the ISC
-License (vendor/d3-LICENSE).
+documents of Komoro City (see README).

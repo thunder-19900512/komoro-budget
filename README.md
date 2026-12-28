@@ -8,8 +8,7 @@
 
 | パス | 内容 |
 |---|---|
-| `index.html` | ページ本体。データを埋め込んであるので、ダブルクリックでも開けます |
-| `vendor/d3.min.js` | 描画ライブラリ d3 v7.9.0（ISC ライセンス、`vendor/d3-LICENSE`） |
+| `index.html` | ページ本体。図は外部のライブラリを使わず標準の JavaScript で描いています。データを埋め込んであるので、ダブルクリックでも開けます |
 | `data/*.json`, `data/*.csv` | ページで使っているデータ（単位：千円）。CSV は Excel でそのまま開けます |
 | `tools/` | 予算書PDFからデータを作ったときのスクリプト。`build_compare.py` は総務省のxlsxから比較データを作り、`index.html` に埋め込む |
 | `docs/hikaku.md` | 「似た市と比べる」の比較先の選び方 |
@@ -52,4 +51,3 @@ GitHub Pages：https://thunder-19900512.github.io/komoro-budget/
 
 - `index.html` と `tools/` のコード：MIT License（`LICENSE`）
 - `data/`：小諸市・総務省の公開資料から作成。利用時は出典（小諸市「令和8年度一般会計当初予算書」、総務省「市町村別決算状況調」など）を明記してください。小諸市ホームページの利用条件もご確認ください。
-- `vendor/d3.min.js`：ISC License（Mike Bostock）
